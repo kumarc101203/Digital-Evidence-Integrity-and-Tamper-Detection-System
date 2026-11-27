@@ -1,5 +1,12 @@
 # Threat model
 
+## Research question and lab boundary (PDF milestone 1)
+
+- **Research question:** can a small local registry (streamed SHA-256/SHA-512, a hash-chained custody table and an Ed25519-signed manifest) detect every deliberate alteration in the five tested scenarios, with no false mismatches on unchanged files, and tell a rename apart from a byte-level change?
+- **Dataset:** self-generated benign corpus, seed 1 for the baseline and seed 2 as the held-out second capture ([data/README.md](../data/README.md)). No CFReDS data in this version.
+- **Ground truth:** the tamper scenario applied to each file, recorded in `results/tamper_results.csv`, never inside the files.
+- **Lab boundary:** one workstation, local files only, API and UI bound to `127.0.0.1`, tamper actions only on disposable copies marked `.b1_disposable`. No real case data, no network targets.
+
 ## Scope and assets
 
 | Asset | Where | Why it matters |

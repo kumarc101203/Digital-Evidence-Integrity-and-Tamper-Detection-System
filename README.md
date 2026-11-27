@@ -1,4 +1,4 @@
-# B1: Digital Evidence Integrity and Tamper Detection System
+﻿# B1: Digital Evidence Integrity and Tamper Detection System
 
 A small forensic evidence registry written in Python. It hashes collected files (SHA-256 and SHA-512, streamed in 1 MiB chunks), records every custody action in an append-only, hash-chained SQLite table, signs a canonical-JSON manifest with Ed25519, and later verifies the stored files. Verification returns `MATCH`, `MISMATCH` or `NOT FOUND` per file and never repairs anything.
 
@@ -11,6 +11,7 @@ The project implements "B1" from the M.Tech Cyber Security *Project Implementati
 - `custody_event` table with SQLite triggers that abort `UPDATE` and `DELETE`, plus a hash chain (`event_hash` covers `previous_event_hash`).
 - Ed25519 signed manifest; the public key and key id are stored separately from the private key. Keys are generated at runtime only.
 - CLI (`b1`) and a thin Flask API for register, list, verify and export.
+- Optional Streamlit UI (`b1 ui`): dashboard, register, list, sign, colour-coded verify, custody log, tamper demo, report downloads, metrics charts. See [docs/ui.md](docs/ui.md).
 - Verify distinguishes modified, truncated, renamed and missing files.
 - Tamper tests (flip byte, truncate, rename, replace, delete) on disposable copies.
 - Reports in CSV, JSON and PDF.
@@ -44,7 +45,7 @@ pytest
 python scripts/validate.py
 ```
 
-`pytest` should report `33 passed`; the validation script ends with `RESULT: PASS`. If PowerShell blocks activation, see [docs/troubleshooting.md](docs/troubleshooting.md).
+`pytest` should report `33 passed, 1 skipped` with `.[dev]` (the UI tests skip without Streamlit) or `35 passed` with `.[dev,ui]`; the validation script ends with `RESULT: PASS`. If PowerShell blocks activation, see [docs/troubleshooting.md](docs/troubleshooting.md).
 
 **Demo** (PowerShell paths shown; use `/` on Linux/macOS)
 
@@ -64,6 +65,21 @@ b1 serve            # API on http://127.0.0.1:5000, stop with Ctrl+C
 ```
 
 Runtime data goes to `workspace/` (override with `--root`), which is git-ignored. Command reference: [docs/usage-cli.md](docs/usage-cli.md).
+**Visual UI (optional)**
+
+```powershell
+pip install -e ".[ui]"
+b1 ui                # opens on http://127.0.0.1:8501, stop with Ctrl+C
+```
+
+Or `streamlit run src/b1evidence/ui/app.py --server.address 127.0.0.1`. Pages and screenshots: [docs/ui.md](docs/ui.md).
+
+![Verify page](docs/screenshots/verify.png)
+
+## PDF alignment
+
+Every requirement of the B1 PDF is traced in [docs/pdf-alignment.md](docs/pdf-alignment.md): 48 Done, 4 Adapted (Flask instead of FastAPI, adapted repo folder names, SVG instead of PNG diagram, a generated corpus as the held-out second capture), 3 Partial and 2 Not done. The open items are the NIST CFReDS data set, the demo video and a GitHub release, which need the user.
+
 ## Repository layout
 
 The PDF's generic layout was adapted to B1: `normalize/` became `custody/`, `detect_or_analyze/` became `verify/`; `manifest/`, `api/` and `tamper/` were added (reasons in [docs/design-decisions.md](docs/design-decisions.md)).
@@ -76,6 +92,7 @@ docs/
   architecture.md  architecture.svg  modules.md  data-dictionary.md  threat-model.md
   key-management.md  limitations.md  design-decisions.md
   test-and-validation-report.md  tamper-test-results.md  test-corpus.md  sample-forensic-report.md
+  ui.md  pdf-alignment.md  screenshots/
 data/README.md                 provenance, corpus description, CFReDS record (placeholder)
 samples/                       signed demo manifest, demo public key, sample reports (csv/json/pdf)
 src/b1evidence/
@@ -87,7 +104,8 @@ src/b1evidence/
   report/    exporters.py  pdf.py
   tamper/    scenarios.py
   api/       app.py
-scripts/     generate_corpus.py  validate.py  make_sample.py
+  ui/        app.py           optional Streamlit UI
+scripts/     generate_corpus.py  validate.py  make_sample.py  ui_screenshots.py
 tests/       conftest.py  test_*.py
 results/     metrics.json  metrics.md  tamper_results.csv
 notebooks/README.md            no notebooks are used
@@ -112,12 +130,14 @@ Runtime directories under the root (git-ignored): `evidence_original_readonly/`,
 | [docs/test-and-validation-report.md](docs/test-and-validation-report.md) | Test suite, metrics |
 | [docs/tamper-test-results.md](docs/tamper-test-results.md), [docs/test-corpus.md](docs/test-corpus.md), [docs/sample-forensic-report.md](docs/sample-forensic-report.md) | Tamper results, corpus, sample report and signed manifest |
 | [docs/limitations.md](docs/limitations.md) | Limits |
+| [docs/ui.md](docs/ui.md) | Streamlit UI: install, launch, pages, screenshots |
+| [docs/pdf-alignment.md](docs/pdf-alignment.md) | Requirement-by-requirement traceability to the PDF |
 | [docs/design-decisions.md](docs/design-decisions.md) | Assumptions, layout adaptation, licence |
 | [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md) | Project history and contribution rules |
 
 ## Stated assumptions
 
-CLI is `argparse`; the API is Flask; PDFs use reportlab; Streamlit is skipped; read-only originals use the Windows read-only attribute via `os.chmod`; key backup and rotation are documentation only; licence is MIT (assumed, change if you prefer another). Details are in [docs/design-decisions.md](docs/design-decisions.md).
+CLI is `argparse`; the API is Flask; PDFs use reportlab; Streamlit is an optional extra (`.[ui]`); read-only originals use the Windows read-only attribute via `os.chmod`; key backup and rotation are documentation only; licence is MIT (assumed, change if you prefer another). Details are in [docs/design-decisions.md](docs/design-decisions.md).
 
 ## Not done by the build (user to-dos)
 

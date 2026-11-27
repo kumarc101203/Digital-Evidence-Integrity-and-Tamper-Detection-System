@@ -7,7 +7,7 @@ The PDF leaves several points open. These are the choices made, each of which ca
 | CLI framework | `argparse` (stdlib), console script `b1`, also `python -m b1evidence` | No extra dependency; few subcommands. |
 | API | Flask, synchronous, app factory `create_app(root)` | Thin local layer, testable with Flask's test client. FastAPI would add an ASGI server for auto-generated docs that are not needed; the API is documented by hand. |
 | PDF library | `reportlab` | Pure pip install, no system binaries on Windows. |
-| Streamlit | Skipped (optional in the PDF) | Not requested; listed as an extension. |
+| Streamlit | Optional extra `.[ui]`, `src/b1evidence/ui/app.py`, launched by `b1 ui` or `streamlit run` | Added after the first build on request. Lives inside the package so `b1 ui` can find it after install; thin layer over the same service functions; bound to 127.0.0.1. |
 | Read-only originals on Windows | `os.chmod(path, stat.S_IREAD)`, equal to `attrib +R`; `icacls` deny ACL documented as optional hardening | One call works on Windows and POSIX; clearly a safeguard, not a security boundary. |
 | Key management | `b1 keygen` at runtime into `<root>/keys/`; optional passphrase via `B1_KEY_PASSPHRASE`; backup and rotation are documentation only | Matches PDF step 5. |
 | Key id | First 16 hex chars of SHA-256 of the raw 32-byte public key | Short, stable, derivable from the public key. |

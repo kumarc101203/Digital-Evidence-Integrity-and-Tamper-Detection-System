@@ -12,6 +12,7 @@ Start with [HOW_TO_RUN.md](HOW_TO_RUN.md) to run the project, then read the rest
 | [api-reference.md](api-reference.md) | Every HTTP endpoint with examples |
 | [troubleshooting.md](troubleshooting.md) | Windows, Linux/macOS and B1 error fixes, FAQ |
 | [key-management.md](key-management.md) | Key files, passphrase, backup, rotation, compromise |
+| [ui.md](ui.md) | Optional Streamlit UI: install, launch, pages, screenshots |
 
 ## Design
 
@@ -23,6 +24,7 @@ Start with [HOW_TO_RUN.md](HOW_TO_RUN.md) to run the project, then read the rest
 | [threat-model.md](threat-model.md) | Assets, threats, mitigations, residual risk |
 | [design-decisions.md](design-decisions.md) | Assumptions, layout adaptation, licence choice |
 | [limitations.md](limitations.md) | What B1 does not do or prove |
+| [pdf-alignment.md](pdf-alignment.md) | Every PDF requirement with status, evidence and deviations |
 
 ## Evidence and results
 

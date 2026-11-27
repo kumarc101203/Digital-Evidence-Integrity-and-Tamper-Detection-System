@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Feature: optional Streamlit UI (`src/b1evidence/ui/app.py`, extra `.[ui]`, `b1 ui` subcommand bound to 127.0.0.1) with dashboard, register, evidence list, sign, verify, custody log, tamper demo, reports and metrics pages; smoke tests in `tests/test_ui.py`; screenshots in `docs/screenshots/`.
+- Refactor: tamper demo logic moved to `tamper.scenarios.run_demo` and shared by the CLI and UI (CLI output unchanged).
+- Docs: `docs/pdf-alignment.md` traceability matrix; `docs/ui.md`; research question and lab boundary added to `docs/threat-model.md`.
 - Docs: added `docs/README.md` (index), `docs/HOW_TO_RUN.md` (Windows PowerShell and Linux/macOS), `docs/troubleshooting.md`, `docs/key-management.md`, `docs/modules.md`, `docs/tamper-test-results.md`, `docs/test-corpus.md`, `docs/sample-forensic-report.md`.
 - Docs: CLI reference gains option defaults and exit-code details; API reference gains error cases, curl examples and response shapes; README quickstart covers Windows and Linux/macOS.
 - Docstrings added to public functions and classes that had none (no behaviour change).

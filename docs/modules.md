@@ -103,6 +103,10 @@ Only runs on a disposable copy (a directory containing the marker file `.b1_disp
 
 `app.create_app(root)` returns the Flask app; `app.run(root, port=5000)` serves it on `127.0.0.1`. Routes are listed in [api-reference.md](api-reference.md). The acting user recorded for API verifications is the constant `api`.
 
+## `ui/`  (optional)
+
+`app.py` is the Streamlit front end. Each page calls the functions above (`registry`, `create_manifest`, `verify_case`, `list_events`/`validate_chain`, `tamper.scenarios.run_demo`, `export_all`); it holds no integrity logic of its own. `tamper.scenarios.run_demo(root, case_id, actor)` is shared by `b1 tamper-demo` and the UI. See [ui.md](ui.md).
+
 ## Scripts
 
 | Script | Purpose |
@@ -110,3 +114,4 @@ Only runs on a disposable copy (a directory containing the marker file `.b1_disp
 | `scripts/generate_corpus.py` | `generate(out, seed, count)`; CLI `--seed` (default 1), `--count` (default 30), `--out` (default `corpus`). See [test-corpus.md](test-corpus.md). |
 | `scripts/validate.py` | Full validation; see [test-and-validation-report.md](test-and-validation-report.md). |
 | `scripts/make_sample.py` | Rebuilds `samples/` with a throwaway key. |
+| `scripts/ui_screenshots.py` | Maintainer helper: captures `docs/screenshots/*.png` from a running UI with Playwright (not a project dependency). |

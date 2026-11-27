@@ -51,7 +51,7 @@ This installs the package in editable mode and registers the `b1` command. `pyth
 pytest
 ```
 
-Expected: `33 passed` in about 5 seconds.
+Expected: `33 passed, 1 skipped` in about 5 seconds (`35 passed` if you installed `.[dev,ui]`; the skipped file is the UI smoke test).
 
 ## 5. Generate a demo corpus
 
@@ -218,6 +218,19 @@ curl -s http://127.0.0.1:5000/chain
 
 The POST returns status 201 and the evidence object. A new item is not covered by the existing manifest until you run `b1 manifest --case DEMO --actor alice` again. A path such as `..\x` in `inbox_file` returns 400 with `{"error": "inbox_file must be a file name inside the inbox directory"}`. Stop the server with Ctrl+C. Details: [api-reference.md](api-reference.md).
 
+## 12b. Optional: the Streamlit UI
+
+Install the extra once, then launch it (in a second terminal, venv active):
+
+```powershell
+pip install -e ".[ui]"
+b1 ui                        # http://127.0.0.1:8501, same workspace as the CLI
+b1 --root D:\cases\ws ui      # another workspace
+b1 ui --port 8600
+```
+
+Open http://127.0.0.1:8501 in a browser. Equivalent without the `b1` wrapper: `streamlit run src/b1evidence/ui/app.py --server.address 127.0.0.1`. Stop with Ctrl+C. Pages and screenshots: [ui.md](ui.md).
+
 ## 13. Run the full validation
 
 ```
@@ -247,5 +260,6 @@ chmod -R u+w workspace && rm -rf workspace corpus
 | All commands | `b1 --help`, `b1 <command> --help` |
 | Different workspace | `b1 --root <dir> <command>` |
 | Exit codes | 0 ok, 1 verification problem, 2 usage or input error |
+| Visual UI | `pip install -e ".[ui]"` then `b1 ui` |
 
 Full option list: [usage-cli.md](usage-cli.md). Problems: [troubleshooting.md](troubleshooting.md).

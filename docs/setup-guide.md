@@ -16,12 +16,12 @@ git clone https://github.com/kumarc101203/Digital-Evidence-Integrity-and-Tamper-
 cd Digital-Evidence-Integrity-and-Tamper-Detection-System
 py -3.11 -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+pip install -e ".[dev]"        # add ,ui for the optional Streamlit UI: ".[dev,ui]"
 pytest
 python scripts\validate.py
 ```
 
-Expected: `33 passed` from pytest, and `RESULT: PASS` from the validation script, which rewrites `results/metrics.json`, `results/metrics.md` and `results/tamper_results.csv`. Throughput numbers vary with the machine.
+Expected: `33 passed, 1 skipped` from pytest (`35 passed` with the `ui` extra), and `RESULT: PASS` from the validation script, which rewrites `results/metrics.json`, `results/metrics.md` and `results/tamper_results.csv`. Throughput numbers vary with the machine.
 
 Regenerate the sample artifacts with `python scripts\make_sample.py` (uses a throwaway key that is discarded; the committed public key then no longer matches the new files, so only run it if you intend to replace all of `samples/`).
 

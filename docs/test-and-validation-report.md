@@ -9,7 +9,7 @@ python scripts\validate.py
 
 `scripts/validate.py` exits 0 only if detection is 100%, false mismatches are 0 and all signature and chain checks pass.
 
-## Unit and integration tests (`pytest`, 33 tests)
+## Unit and integration tests (`pytest`, 35 tests; 2 need the `ui` extra)
 
 | File | Covers |
 |---|---|
@@ -21,6 +21,7 @@ python scripts\validate.py
 | `tests/test_tamper.py` | Tamper functions refuse the real root; disposable copy has no private key; restore after rename. |
 | `tests/test_report.py` | CSV and JSON parse and contain all evidence and hashes; JSON has tool version and limitations; PDF starts with `%PDF`. |
 | `tests/test_cli.py`, `tests/test_api.py` | End-to-end CLI and API, exit codes, path traversal rejected with 400. |
+| `tests/test_ui.py` | Skipped without Streamlit. Imports the UI module and, with `streamlit.testing.v1.AppTest`, renders the dashboard on a signed test case and runs Verify, expecting `MATCH`. |
 | `tests/test_samples.py` | Committed sample manifest verifies with the committed public key and fails after alteration. |
 
 ## Experiment matrix

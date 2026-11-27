@@ -1,4 +1,4 @@
-# Limitations
+﻿# Limitations
 
 1. **What a hash proves.** A matching SHA-256/SHA-512 shows the bytes equal the digest recorded at registration. It does not prove authorship, lawful acquisition or truthfulness, and it cannot show the item was unchanged before registration.
 2. **Append-only is not immutable.** SQLite triggers and the hash chain make edits detectable and block normal use, but anyone with write access to `custody.db` can drop triggers or replace the file. Use OS permissions, backups and off-host copies of signed manifests.
@@ -30,4 +30,4 @@ Verification of old manifests needs the old public key: pass it with `b1 verify 
 
 ## Possible extensions
 
-RBAC and authenticated API; hardware-backed keys (HSM, TPM); external RFC 3161 timestamping; Merkle-tree batching of events; optional anchoring of the chain head on a public ledger; a Streamlit demo UI; key management commands.
+RBAC and authenticated API; hardware-backed keys (HSM, TPM); external RFC 3161 timestamping; Merkle-tree batching of events; optional anchoring of the chain head on a public ledger; key management commands. (A Streamlit UI now exists; see [ui.md](ui.md).)

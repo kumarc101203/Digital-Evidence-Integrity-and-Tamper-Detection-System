@@ -17,6 +17,9 @@ flowchart LR
     F --> G[MATCH / MISMATCH / NOT FOUND]
     F --> C
     G --> H[export CSV / JSON / PDF]
+    U[CLI b1 / Flask API / Streamlit UI] -.calls.-> B
+    U -.calls.-> D
+    U -.calls.-> F
 ```
 
 ## Components (all under `src/b1evidence/`)
@@ -36,7 +39,7 @@ flowchart LR
 | `verify/verifier.py` | `verify_case`: signature, per-file classification, chain check, `VERIFY` events. |
 | `tamper/scenarios.py` | Five tamper functions, allowed only inside a disposable copy marked by `.b1_disposable`. |
 | `report/exporters.py`, `report/pdf.py` | CSV, JSON and PDF reports. |
-| `cli.py`, `api/app.py` | The two interfaces; both call the same functions. |
+| `cli.py`, `api/app.py`, `ui/app.py` | The three interfaces (CLI, Flask API, optional Streamlit UI); all call the same functions. |
 
 ## Registration sequence
 

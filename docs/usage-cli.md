@@ -23,6 +23,7 @@ Exit codes: `0` success; `1` verification problem (mismatch, not found, invalid 
 | `b1 export` | Verify, then write reports. | `--case --actor`; optional `--format csv|json|pdf|all --public-key` |
 | `b1 tamper-demo` | Apply the five tamper scenarios, one at a time, to a disposable copy of the first evidence item and verify. The real root is untouched. | `--case --actor` |
 | `b1 serve` | Run the Flask API on `127.0.0.1` (default port 5000). | optional `--port` |
+| `b1 ui` | Launch the optional Streamlit UI on `127.0.0.1` (default port 8501), headless; uses `--root` as the default workspace. Needs `pip install -e ".[ui]"`; exits 2 with an install hint otherwise. See [ui.md](ui.md). | optional `--port` |
 
 ## Option details and defaults
 
