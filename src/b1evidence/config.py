@@ -16,6 +16,7 @@ class B1Error(Exception):
 
 
 def load_config() -> dict:
+    """Return defaults merged with the [b1] table of configs/b1.toml, if present."""
     p = Path("configs/b1.toml")
     cfg = {"default_root": "workspace", "tool_name": "b1evidence"}
     if p.is_file():
@@ -37,17 +38,20 @@ class Paths:
         self.db = self.root / "custody.db"
 
     def ensure(self):
+        """Create every runtime directory under the root."""
         for d in (self.originals, self.working, self.manifests, self.reports, self.keys, self.inbox):
             d.mkdir(parents=True, exist_ok=True)
 
 
 def check_id(value: str, label: str) -> str:
+    """Return value if it matches ID_RE, else raise B1Error."""
     if not isinstance(value, str) or not ID_RE.match(value):
         raise B1Error(f"invalid {label}: must match {ID_RE.pattern}")
     return value
 
 
 def check_timezone(name: str) -> str:
+    """Return name if it is UTC or a valid IANA zone, else raise B1Error."""
     if name != "UTC":
         try:
             ZoneInfo(name)

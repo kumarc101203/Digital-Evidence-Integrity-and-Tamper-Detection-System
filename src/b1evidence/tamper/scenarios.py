@@ -48,6 +48,7 @@ def _target(root, stored_name: str) -> Path:
 
 
 def flip_byte(root, stored_name: str) -> str:
+    """Flip the lowest bit of the middle byte; returns a description."""
     p = _target(root, stored_name)
     data = bytearray(p.read_bytes())
     if not data:
@@ -59,6 +60,7 @@ def flip_byte(root, stored_name: str) -> str:
 
 
 def truncate(root, stored_name: str) -> str:
+    """Truncate the file to half its length; returns a description."""
     p = _target(root, stored_name)
     n = p.stat().st_size // 2
     with open(p, "r+b") as f:
@@ -67,6 +69,7 @@ def truncate(root, stored_name: str) -> str:
 
 
 def rename(root, stored_name: str) -> str:
+    """Rename the file; returns a description."""
     p = _target(root, stored_name)
     new = p.with_name("renamed_" + p.name)
     p.rename(new)
@@ -74,6 +77,7 @@ def rename(root, stored_name: str) -> str:
 
 
 def replace(root, stored_name: str) -> str:
+    """Overwrite with inverted content of the same size; returns a description."""
     p = _target(root, stored_name)
     data = p.read_bytes()
     if not data:
@@ -83,6 +87,7 @@ def replace(root, stored_name: str) -> str:
 
 
 def delete(root, stored_name: str) -> str:
+    """Delete the file; returns a description."""
     _target(root, stored_name).unlink()
     return "deleted"
 

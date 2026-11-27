@@ -17,6 +17,7 @@ def _table(rows, widths=None):
 
 
 def export_pdf(report: dict, path) -> None:
+    """Write the report as a PDF with reportlab."""
     st = getSampleStyleSheet()
     cell = st["BodyText"].clone("cell", fontSize=6.5, leading=8)
     P = lambda s: Paragraph(escape(str(s)), cell)

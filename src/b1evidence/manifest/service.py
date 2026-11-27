@@ -9,6 +9,7 @@ from .signing import build_manifest, sign, write_envelope
 
 
 def create_manifest(root, case_id: str, actor: str, key_id: str | None = None):
+    """Build, sign and write the case manifest, then append SIGN_MANIFEST."""
     from ..verify.verifier import manifest_path
     check_id(case_id, "case_id")
     paths = Paths(root)

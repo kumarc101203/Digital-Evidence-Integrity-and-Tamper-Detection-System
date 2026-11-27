@@ -11,10 +11,12 @@ _HASHED = ("event_id", "evidence_id", "actor", "action", "timestamp_utc", "reaso
 
 
 def utc_now() -> str:
+    """Current UTC time as an ISO 8601 string with microseconds and a Z suffix."""
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
 
 
 def compute_event_hash(event) -> str:
+    """SHA-256 over the hashed fields of an event, including previous_event_hash."""
     return hashlib.sha256(canonical_bytes({k: event[k] for k in _HASHED})).hexdigest()
 
 
@@ -46,6 +48,7 @@ def append_event(conn, evidence_id: str, actor: str, action: str, reason: str, t
 
 
 def list_events(conn) -> list[dict]:
+    """Return all custody events ordered by event_id."""
     return [dict(r) for r in conn.execute("SELECT * FROM custody_event ORDER BY event_id")]
 
 

@@ -6,6 +6,7 @@ from dataclasses import dataclass, asdict, fields
 
 @dataclass
 class Evidence:
+    """One evidence record with the 13 specified fields."""
     case_id: str
     evidence_id: str
     source: str
@@ -21,6 +22,7 @@ class Evidence:
     notes: str = ""
 
     def to_dict(self) -> dict:
+        """Return the record as a plain dict."""
         return asdict(self)
 
 

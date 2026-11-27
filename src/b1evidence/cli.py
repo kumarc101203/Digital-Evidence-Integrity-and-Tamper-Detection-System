@@ -152,6 +152,7 @@ def _run(args) -> int:
 
 
 def main(argv=None) -> int:
+    """Parse argv, run the command and map B1Error/OSError/ValueError to exit code 2."""
     try:
         return _run(_parser().parse_args(argv))
     except B1Error as exc:

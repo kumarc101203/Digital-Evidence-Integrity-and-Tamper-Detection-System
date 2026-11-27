@@ -16,6 +16,7 @@ ACTOR = "api"
 
 
 def create_app(root) -> Flask:
+    """Build the Flask app bound to a workspace root."""
     app = Flask(__name__)
     paths = Paths(root)
 
@@ -29,10 +30,12 @@ def create_app(root) -> Flask:
 
     @app.get("/evidence")
     def evidence():
+        """GET /evidence: list evidence, optionally filtered by case_id."""
         return jsonify(registry.list_evidence(root, request.args.get("case_id")))
 
     @app.post("/evidence")
     def register():
+        """POST /evidence: register a file from the inbox directory."""
         b = request.get_json(silent=True) or {}
         for k in ("case_id", "evidence_id", "inbox_file", "examiner"):
             if not isinstance(b.get(k), str) or not b[k]:
@@ -48,11 +51,13 @@ def create_app(root) -> Flask:
 
     @app.get("/verify/<case_id>")
     def verify(case_id):
+        """GET /verify/<case_id>: verify against the signed manifest."""
         check_id(case_id, "case_id")
         return jsonify(verify_case(root, case_id, ACTOR, "api verification"))
 
     @app.get("/export/<case_id>")
     def export(case_id):
+        """GET /export/<case_id>: verification plus the JSON report."""
         check_id(case_id, "case_id")
         fmt = request.args.get("format", "json")
         if fmt != "json":
@@ -61,6 +66,7 @@ def create_app(root) -> Flask:
 
     @app.get("/chain")
     def chain():
+        """GET /chain: chain validation result and all custody events."""
         conn = connect(paths.db)
         try:
             ok, bad, why = validate_chain(conn)
@@ -72,4 +78,5 @@ def create_app(root) -> Flask:
 
 
 def run(root, port: int = 5000) -> None:  # pragma: no cover
+    """Serve the API on 127.0.0.1 without debug mode."""
     create_app(root).run(host="127.0.0.1", port=port, debug=False)

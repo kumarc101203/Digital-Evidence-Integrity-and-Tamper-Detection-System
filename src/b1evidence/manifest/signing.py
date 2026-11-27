@@ -16,6 +16,7 @@ from .keys import key_id_of
 
 
 def build_manifest(conn, case_id: str, key_id: str) -> dict:
+    """Collect the case evidence rows and the current chain head into a manifest dict."""
     rows = conn.execute(
         f"SELECT {', '.join(EVIDENCE_FIELDS)} FROM evidence WHERE case_id = ? ORDER BY evidence_id", [case_id]
     ).fetchall()
@@ -34,6 +35,7 @@ def build_manifest(conn, case_id: str, key_id: str) -> dict:
 
 
 def sign(manifest: dict, private_key) -> dict:
+    """Wrap a manifest in an envelope with a base64 Ed25519 signature."""
     return {
         "manifest": manifest,
         "signature_b64": base64.b64encode(private_key.sign(canonical_bytes(manifest))).decode("ascii"),
@@ -59,10 +61,12 @@ def verify_envelope(envelope: dict, public_key) -> tuple[bool, str]:
 
 
 def write_envelope(envelope: dict, path) -> None:
+    """Write the envelope as indented, key-sorted JSON."""
     Path(path).write_text(json.dumps(envelope, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def read_envelope(path) -> dict:
+    """Read an envelope from disk or raise B1Error."""
     try:
         return json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:

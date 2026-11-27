@@ -14,6 +14,7 @@ PASSPHRASE_ENV = "B1_KEY_PASSPHRASE"
 
 
 def key_id_of(public_key: Ed25519PublicKey) -> str:
+    """First 16 hex characters of SHA-256 over the raw public key."""
     raw = public_key.public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
     return hashlib.sha256(raw).hexdigest()[:16]
 
@@ -45,6 +46,7 @@ def generate_keypair(keys_dir) -> str:
 
 
 def load_private(keys_dir, key_id: str | None = None) -> tuple[Ed25519PrivateKey, str]:
+    """Load the private key (passphrase from B1_KEY_PASSPHRASE) and return it with its key_id."""
     keys_dir = Path(keys_dir)
     files = [keys_dir / f"{key_id}.key.pem"] if key_id else sorted(keys_dir.glob("*.key.pem"))
     if not files or not files[0].is_file():
@@ -58,6 +60,7 @@ def load_private(keys_dir, key_id: str | None = None) -> tuple[Ed25519PrivateKey
 
 
 def load_public(path) -> Ed25519PublicKey:
+    """Load an Ed25519 public key from a PEM file."""
     try:
         pub = serialization.load_pem_public_key(Path(path).read_bytes())
     except (OSError, ValueError) as exc:

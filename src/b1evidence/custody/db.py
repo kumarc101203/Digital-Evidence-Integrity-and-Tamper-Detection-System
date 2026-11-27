@@ -39,6 +39,7 @@ BEGIN SELECT RAISE(ABORT, 'custody_event is append-only: DELETE blocked'); END;
 
 
 def connect(db_path) -> sqlite3.Connection:
+    """Open the SQLite database, creating the schema and triggers if needed."""
     conn = sqlite3.connect(str(db_path), isolation_level=None)  # explicit transactions
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)

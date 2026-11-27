@@ -23,6 +23,7 @@ def _force_remove(p: Path) -> None:
 
 
 def register(root, case_id, evidence_id, source_path, examiner, source="", timezone="UTC", notes="") -> Evidence:
+    """Hash, copy read-only, insert the evidence row and append a REGISTER event."""
     check_id(case_id, "case_id")
     check_id(evidence_id, "evidence_id")
     check_timezone(timezone)
@@ -60,6 +61,7 @@ def register(root, case_id, evidence_id, source_path, examiner, source="", timez
 
 
 def get_evidence(conn, evidence_id: str) -> dict:
+    """Return one evidence row as a dict or raise B1Error."""
     row = conn.execute("SELECT * FROM evidence WHERE evidence_id = ?", [evidence_id]).fetchone()
     if not row:
         raise B1Error(f"unknown evidence_id: {evidence_id}")
@@ -67,6 +69,7 @@ def get_evidence(conn, evidence_id: str) -> dict:
 
 
 def list_evidence(root, case_id: str | None = None) -> list[dict]:
+    """Return evidence rows, optionally for one case."""
     paths = Paths(root)
     if not paths.db.exists():
         return []
@@ -80,6 +83,7 @@ def list_evidence(root, case_id: str | None = None) -> list[dict]:
 
 
 def make_working_copy(root, evidence_id: str, actor: str) -> Path:
+    """Copy an original to working_copies/ as writable and log WORKING_COPY."""
     check_id(evidence_id, "evidence_id")
     paths = Paths(root)
     conn = connect(paths.db)

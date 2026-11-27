@@ -14,6 +14,7 @@ MATCH, MISMATCH, NOT_FOUND = "MATCH", "MISMATCH", "NOT FOUND"
 
 
 def manifest_path(root, case_id: str) -> Path:
+    """Path of the signed manifest for a case."""
     return Paths(root).manifests / f"{case_id}.manifest.json"
 
 
@@ -44,6 +45,7 @@ def _classify(directory: Path, ev: dict, known_names: set[str]) -> dict:
 
 def verify_case(root, case_id: str, actor: str, reason: str = "scheduled verification",
                 public_key_path=None, evidence_ids=None, record: bool = True) -> dict:
+    """Check signature, chain and every file; optionally log VERIFY events. Never modifies evidence."""
     paths = Paths(root)
     envelope = read_envelope(manifest_path(root, case_id))
     key_id = envelope.get("key_id", "")

@@ -22,6 +22,7 @@ CSV_FIELDS = ["case_id", "evidence_id", "original_name", "stored_name", "byte_si
 
 
 def build_report(root, case_id: str, verification: dict) -> dict:
+    """Assemble the report dict from the database, manifest and a verification result."""
     paths = Paths(root)
     conn = connect(paths.db)
     try:
@@ -40,10 +41,12 @@ def build_report(root, case_id: str, verification: dict) -> dict:
 
 
 def export_json(report: dict, path) -> None:
+    """Write the report as JSON."""
     path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def export_csv(report: dict, path) -> None:
+    """Write one CSV row per evidence item with its verification status."""
     by_id = {v["evidence_id"]: v for v in report["verification"]}
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=CSV_FIELDS)
@@ -56,6 +59,7 @@ def export_csv(report: dict, path) -> None:
 
 
 def export_all(root, case_id: str, verification: dict, fmt: str, actor: str) -> list:
+    """Write the requested formats, log an EXPORT event and return the paths."""
     from .pdf import export_pdf
     paths = Paths(root)
     paths.reports.mkdir(parents=True, exist_ok=True)
