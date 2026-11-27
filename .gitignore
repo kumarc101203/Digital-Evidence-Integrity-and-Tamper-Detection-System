@@ -1,0 +1,19 @@
+.venv/
+.agents/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+# runtime data, never commit evidence, keys or databases
+workspace/
+corpus/
+keys/
+*.db
+# private key material
+*.key.pem
+*.pem
+!samples/demo_public_key.pem
+# source handbook excerpt (copyright, not redistributed)
+B1.pdf

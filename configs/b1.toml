@@ -1,0 +1,4 @@
+# B1 defaults. Read by b1evidence.config (CWD-relative). Hashing chunk size is fixed at 1 MiB by the spec.
+[b1]
+default_root = "workspace"
+tool_name = "b1evidence"
