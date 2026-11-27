@@ -1,0 +1,24 @@
+# API reference
+
+Flask app factory: `b1evidence.api.app.create_app(root)`. Start it with `b1 serve --root workspace --port 5000`. It binds to `127.0.0.1`, runs without debug mode and has **no authentication**, so it must not be exposed to a network. Errors are JSON: `{"error": "..."}` with status 400 (invalid input) or 404.
+
+Flask was chosen over FastAPI because the API is small and local; this document replaces generated docs.
+
+| Method and path | Description | Success |
+|---|---|---|
+| `GET /evidence?case_id=ID` | List evidence (optional filter). | 200, array of evidence objects |
+| `POST /evidence` | Register a file from the inbox. JSON body: `case_id`, `evidence_id`, `inbox_file`, `examiner`; optional `source`, `timezone`, `notes`. `inbox_file` must be a plain file name inside `<root>/inbox/`; paths, `..` and absolute paths return 400. | 201, evidence object |
+| `GET /verify/<case_id>` | Run verification (actor `api`); returns the result object from the [data dictionary](data-dictionary.md). Appends `VERIFY` events. | 200 |
+| `GET /export/<case_id>?format=json` | Verification plus the full JSON report. Only `json` is served; CSV and PDF are written by the CLI (`b1 export`). | 200 |
+| `GET /chain` | Chain validation result and all custody events. | 200 |
+
+Example:
+
+```powershell
+b1 serve
+# in another shell
+Invoke-RestMethod http://127.0.0.1:5000/chain
+Invoke-RestMethod http://127.0.0.1:5000/verify/DEMO
+```
+
+The API cannot create keys or manifests; use the CLI for `keygen` and `manifest`.

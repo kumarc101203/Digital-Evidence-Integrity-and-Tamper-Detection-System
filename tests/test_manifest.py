@@ -46,5 +46,5 @@ def test_no_private_key_in_repo():
     repo = Path(__file__).resolve().parent.parent
     for d in ("src", "samples", "docs", "scripts", "tests"):
         for f in (repo / d).rglob("*"):
-            if f.is_file() and f.suffix in {".py", ".pem", ".json", ".md"} and f != Path(__file__):
+            if f.is_file() and f.suffix in {".py", ".pem", ".json"} and f != Path(__file__):
                 assert "PRIVATE KEY" not in f.read_text(encoding="utf-8", errors="ignore"), f

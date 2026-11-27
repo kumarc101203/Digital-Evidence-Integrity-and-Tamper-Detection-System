@@ -55,6 +55,8 @@ def _parser() -> argparse.ArgumentParser:
     t = sub.add_parser("tamper-demo", help="apply the five tamper scenarios to a disposable copy and verify")
     t.add_argument("--case", required=True)
     t.add_argument("--actor", required=True)
+    s = sub.add_parser("serve", help="run the local Flask API on 127.0.0.1")
+    s.add_argument("--port", type=int, default=5000)
     return p
 
 
@@ -143,6 +145,9 @@ def _run(args) -> int:
         return 0 if res["ok"] else 1
     elif args.cmd == "tamper-demo":
         return _tamper_demo(args)
+    elif args.cmd == "serve":
+        from .api.app import run
+        run(args.root, args.port)
     return 0
 
 

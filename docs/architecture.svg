@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" font-family="Arial, sans-serif" font-size="14">
+  <title>B1 architecture: evidence files to verified report</title>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#333"/></marker></defs>
+  <g fill="#eef3fb" stroke="#35557f" stroke-width="1.5">
+    <rect x="10" y="80" width="170" height="90" rx="8"/><rect x="215" y="80" width="170" height="90" rx="8"/>
+    <rect x="420" y="80" width="170" height="90" rx="8"/><rect x="625" y="80" width="170" height="90" rx="8"/>
+    <rect x="830" y="80" width="160" height="90" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#111">
+    <text x="95" y="115" font-weight="bold">1. Evidence files</text><text x="95" y="138">source copied to</text><text x="95" y="156">evidence_original_readonly/</text>
+    <text x="300" y="115" font-weight="bold">2. Hash + metadata</text><text x="300" y="138">SHA-256, SHA-512 (1 MiB</text><text x="300" y="156">chunks), 13-field case model</text>
+    <text x="505" y="115" font-weight="bold">3. Signed manifest</text><text x="505" y="138">canonical JSON +</text><text x="505" y="156">Ed25519 signature</text>
+    <text x="710" y="115" font-weight="bold">4. Custody ledger</text><text x="710" y="138">SQLite, append-only</text><text x="710" y="156">triggers + hash chain</text>
+    <text x="910" y="115" font-weight="bold">5. Verify + report</text><text x="910" y="138">MATCH / MISMATCH /</text><text x="910" y="156">NOT FOUND, CSV/JSON/PDF</text>
+  </g>
+  <g stroke="#333" stroke-width="2" marker-end="url(#a)"><line x1="180" y1="125" x2="213" y2="125"/><line x1="385" y1="125" x2="418" y2="125"/><line x1="590" y1="125" x2="623" y2="125"/><line x1="795" y1="125" x2="828" y2="125"/></g>
+  <text x="500" y="40" text-anchor="middle" font-size="18" font-weight="bold">B1 Digital Evidence Integrity and Tamper Detection System</text>
+  <text x="500" y="215" text-anchor="middle" fill="#444">Interfaces: CLI (b1) and Flask API. Private key stays in keys/ (git-ignored); public key and key id stored separately.</text>
+  <text x="500" y="238" text-anchor="middle" fill="#444">Verification reads the signed manifest, never repairs files, and appends a VERIFY event per file.</text>
+</svg>

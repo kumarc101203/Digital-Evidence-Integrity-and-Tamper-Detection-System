@@ -1,0 +1,3 @@
+samples/* -text
+*.pdf -text
+*.pem -text
