@@ -1,5 +1,7 @@
 # Setup guide (Windows, PowerShell)
 
+Run steps with expected output (Windows and Linux/macOS): [HOW_TO_RUN.md](HOW_TO_RUN.md). More fixes: [troubleshooting.md](troubleshooting.md). Index: [README.md](README.md).
+
 ## Requirements
 
 - Windows 10/11, PowerShell 5.1 or later.

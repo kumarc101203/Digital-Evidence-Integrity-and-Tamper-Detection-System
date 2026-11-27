@@ -14,6 +14,8 @@
 12. **Single global chain.** One chain covers all cases in a database; concurrent writers are serialised by SQLite (`BEGIN IMMEDIATE`) but multi-host use is unsupported.
 
 ## Key backup and rotation (documentation only; no code)
+The full procedure, with file layout and compromise handling, is in [key-management.md](key-management.md). Summary:
+
 
 **Backup.** After `b1 keygen`, copy `workspace/keys/<key_id>.key.pem` to offline, access-controlled storage (encrypted USB or a vault), separate from the evidence and from the repository. Store the passphrase (`B1_KEY_PASSPHRASE`) separately. Publish `<key_id>.pub.pem` and the key id through a trusted channel (for example in the case file and in this repository for the demo key only). Never commit `*.key.pem`.
 

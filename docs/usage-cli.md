@@ -24,6 +24,26 @@ Exit codes: `0` success; `1` verification problem (mismatch, not found, invalid 
 | `b1 tamper-demo` | Apply the five tamper scenarios, one at a time, to a disposable copy of the first evidence item and verify. The real root is untouched. | `--case --actor` |
 | `b1 serve` | Run the Flask API on `127.0.0.1` (default port 5000). | optional `--port` |
 
+## Option details and defaults
+
+Checked against `b1 <command> --help`.
+
+| Command | Option | Default | Notes |
+|---|---|---|---|
+| `register` | `--source` | empty, stored as `unspecified` | Where the item came from. |
+| `register` | `--timezone` | `UTC` | `UTC` or an IANA name (`Asia/Kolkata`). |
+| `register` | `--notes` | empty | Free text. |
+| `register` | `--id` | none | `evidence_id`, unique across all cases. |
+| `list` | `--case` | all cases | Plain output is tab-separated: case, id, bytes, SHA-256, original name. |
+| `verify` | `--reason` | `scheduled verification` | Stored in the custody event. |
+| `verify`, `export` | `--public-key` | `<root>/keys/<key_id>.pub.pem` | Use it to check an old manifest after key rotation. |
+| `export` | `--format` | `all` | `csv`, `json`, `pdf` or `all`. |
+| `serve` | `--port` | `5000` | Always binds `127.0.0.1`. |
+
+Ids (`--case`, `--id`) must match `[A-Za-z0-9_.-]{1,64}`. Environment variable: `B1_KEY_PASSPHRASE` encrypts the private key at `keygen` and decrypts it at `manifest`. `--root` and `--json` are accepted only **before** the subcommand (`b1 --json list`, not `b1 list --json`). `verify`, `export` and `chain-check` exit with 1 on a detected problem; `tamper-demo` exits 1 only if a scenario goes undetected. `register`, `copy`, `manifest`, `verify` and `export` append custody events; `init`, `keygen`, `list`, `chain-check`, `tamper-demo` and `serve` do not.
+
+Example `tamper-demo` and `export` output are in [HOW_TO_RUN.md](HOW_TO_RUN.md).
+
 ## Worked example
 
 ```powershell

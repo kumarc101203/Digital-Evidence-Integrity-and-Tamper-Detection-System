@@ -6,3 +6,4 @@
 4. Use conventional commit messages (`feat:`, `fix:`, `docs:`, `test:`, `chore:`).
 5. Never commit private keys, `workspace/`, `corpus/`, databases, real evidence or restricted data. Do not add `*.pem` other than a demo public key.
 6. SQL must use bound parameters; validate input at trust boundaries.
+7. Start from [docs/README.md](docs/README.md) (documentation index) and [docs/modules.md](docs/modules.md) (module reference). New public functions need a docstring.

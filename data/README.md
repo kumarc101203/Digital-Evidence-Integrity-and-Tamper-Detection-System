@@ -17,7 +17,7 @@
 
 Generate it: `python scripts\generate_corpus.py --seed 1 --count 30 --out corpus` (count must be 20 to 50). The `corpus/` directory is git-ignored; nothing in it is committed.
 
-Size classes used (cycled): 7 B, 1 KiB, 4 KiB, 64 KiB, 300 KB, 1 MiB, 1 MiB + 1 B, 4 MB, 16 MB, with every seventh file using a random size. The 1 MiB and 1 MiB + 1 byte files exercise chunk boundaries.
+Size classes used (cycled): 7 B, 1 KiB, 4 KiB, 64 KiB, 300 KB, 1 MiB, 1 MiB + 1 B, 4 MB, 16 MB, with every seventh file (index 0, 7, 14, ...) using 2 KiB, 500 KB or 2.5 MB chosen by the seeded generator. Full listing: [docs/test-corpus.md](../docs/test-corpus.md). The 1 MiB and 1 MiB + 1 byte files exercise chunk boundaries.
 
 ## 2. NIST CFReDS data set
 

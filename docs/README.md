@@ -1,0 +1,46 @@
+# Documentation index
+
+Start with [HOW_TO_RUN.md](HOW_TO_RUN.md) to run the project, then read the rest by topic.
+
+## Use
+
+| Document | Content |
+|---|---|
+| [HOW_TO_RUN.md](HOW_TO_RUN.md) | Step-by-step run guide for Windows PowerShell and Linux/macOS: install, tests, demo, tamper test, reports, API, validation |
+| [setup-guide.md](setup-guide.md) | Requirements, installation, optional Windows hardening |
+| [usage-cli.md](usage-cli.md) | Every `b1` command and option, exit codes |
+| [api-reference.md](api-reference.md) | Every HTTP endpoint with examples |
+| [troubleshooting.md](troubleshooting.md) | Windows, Linux/macOS and B1 error fixes, FAQ |
+| [key-management.md](key-management.md) | Key files, passphrase, backup, rotation, compromise |
+
+## Design
+
+| Document | Content |
+|---|---|
+| [architecture.md](architecture.md), [architecture.svg](architecture.svg) | Components, data flow and diagram |
+| [modules.md](modules.md) | Module-by-module reference of `src/b1evidence` |
+| [data-dictionary.md](data-dictionary.md) | Every table, manifest and report field |
+| [threat-model.md](threat-model.md) | Assets, threats, mitigations, residual risk |
+| [design-decisions.md](design-decisions.md) | Assumptions, layout adaptation, licence choice |
+| [limitations.md](limitations.md) | What B1 does not do or prove |
+
+## Evidence and results
+
+| Document | Content |
+|---|---|
+| [test-and-validation-report.md](test-and-validation-report.md) | Test suite, experiment matrix, metrics |
+| [tamper-test-results.md](tamper-test-results.md) | Per-scenario tamper results and method |
+| [test-corpus.md](test-corpus.md) | How the corpus is generated and what it contains |
+| [sample-forensic-report.md](sample-forensic-report.md) | The committed signed manifest and sample reports |
+| [../data/README.md](../data/README.md) | Data provenance record and CFReDS placeholder |
+| [../results/metrics.md](../results/metrics.md) | Raw metrics from `scripts/validate.py` |
+
+## Project
+
+| Document | Content |
+|---|---|
+| [../README.md](../README.md) | Overview, features, quickstart, layout |
+| [../CHANGELOG.md](../CHANGELOG.md) | Release history |
+| [../CONTRIBUTING.md](../CONTRIBUTING.md) | How to contribute |
+| [../LICENSE](../LICENSE) | MIT licence |
+| [../notebooks/README.md](../notebooks/README.md) | Notes on why no notebooks are used |
