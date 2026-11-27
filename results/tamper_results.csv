@@ -1,0 +1,301 @@
+run,seed,evidence_id,scenario,action,status,detail,detected_as_expected
+baseline_and_tamper,1,E00,flip_byte,flipped lowest bit of byte 1024,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E00,truncate,truncated to 1024 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E00,rename,renamed to renamed_E00__s1_00_doc.txt,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E00,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E00,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E01,flip_byte,flipped lowest bit of byte 512,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E01,truncate,truncated to 512 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E01,rename,renamed to renamed_E01__s1_01_log.log,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E01,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E01,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E02,flip_byte,flipped lowest bit of byte 2048,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E02,truncate,truncated to 2048 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E02,rename,renamed to renamed_E02__s1_02_data.csv,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E02,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E02,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E03,flip_byte,flipped lowest bit of byte 32528,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E03,truncate,truncated to 32528 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E03,rename,renamed to renamed_E03__s1_03_image.png,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E03,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E03,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E04,flip_byte,flipped lowest bit of byte 115593,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E04,truncate,truncated to 115593 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E04,rename,renamed to renamed_E04__s1_04_bundle.zip,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E04,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E04,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E05,flip_byte,flipped lowest bit of byte 524288,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E05,truncate,truncated to 524288 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E05,rename,renamed to renamed_E05__s1_05_blob.bin,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E05,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E05,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E06,flip_byte,flipped lowest bit of byte 524288,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E06,truncate,truncated to 524288 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E06,rename,renamed to renamed_E06__s1_06_doc.txt,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E06,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E06,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E07,flip_byte,flipped lowest bit of byte 250000,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E07,truncate,truncated to 250000 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E07,rename,renamed to renamed_E07__s1_07_log.log,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E07,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E07,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E08,flip_byte,flipped lowest bit of byte 8000000,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E08,truncate,truncated to 8000000 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E08,rename,renamed to renamed_E08__s1_08_data.csv,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E08,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E08,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E09,flip_byte,flipped lowest bit of byte 60,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E09,truncate,truncated to 60 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E09,rename,renamed to renamed_E09__s1_09_image.png,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E09,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E09,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E10,flip_byte,flipped lowest bit of byte 754,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E10,truncate,truncated to 754 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E10,rename,renamed to renamed_E10__s1_10_bundle.zip,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E10,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E10,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E11,flip_byte,flipped lowest bit of byte 2048,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E11,truncate,truncated to 2048 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E11,rename,renamed to renamed_E11__s1_11_blob.bin,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E11,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E11,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E12,flip_byte,flipped lowest bit of byte 32768,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E12,truncate,truncated to 32768 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E12,rename,renamed to renamed_E12__s1_12_doc.txt,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E12,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E12,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E13,flip_byte,flipped lowest bit of byte 150000,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E13,truncate,truncated to 150000 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E13,rename,renamed to renamed_E13__s1_13_log.log,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E13,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E13,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E14,flip_byte,flipped lowest bit of byte 250000,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E14,truncate,truncated to 250000 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E14,rename,renamed to renamed_E14__s1_14_data.csv,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E14,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E14,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E15,flip_byte,flipped lowest bit of byte 135224,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E15,truncate,truncated to 135224 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E15,rename,renamed to renamed_E15__s1_15_image.png,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E15,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E15,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E16,flip_byte,flipped lowest bit of byte 115587,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E16,truncate,truncated to 115587 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E16,rename,renamed to renamed_E16__s1_16_bundle.zip,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E16,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E16,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E17,flip_byte,flipped lowest bit of byte 8000000,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E17,truncate,truncated to 8000000 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E17,rename,renamed to renamed_E17__s1_17_blob.bin,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E17,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E17,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E18,flip_byte,flipped lowest bit of byte 3,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E18,truncate,truncated to 3 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E18,rename,renamed to renamed_E18__s1_18_doc.txt,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E18,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E18,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E19,flip_byte,flipped lowest bit of byte 512,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E19,truncate,truncated to 512 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E19,rename,renamed to renamed_E19__s1_19_log.log,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E19,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E19,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E20,flip_byte,flipped lowest bit of byte 2048,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E20,truncate,truncated to 2048 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E20,rename,renamed to renamed_E20__s1_20_data.csv,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E20,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E20,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E21,flip_byte,flipped lowest bit of byte 135224,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E21,truncate,truncated to 135224 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E21,rename,renamed to renamed_E21__s1_21_image.png,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E21,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E21,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E22,flip_byte,flipped lowest bit of byte 115625,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E22,truncate,truncated to 115625 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E22,rename,renamed to renamed_E22__s1_22_bundle.zip,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E22,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E22,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E23,flip_byte,flipped lowest bit of byte 524288,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E23,truncate,truncated to 524288 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E23,rename,renamed to renamed_E23__s1_23_blob.bin,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E23,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E23,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E24,flip_byte,flipped lowest bit of byte 524288,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E24,truncate,truncated to 524288 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E24,rename,renamed to renamed_E24__s1_24_doc.txt,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E24,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E24,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E25,flip_byte,flipped lowest bit of byte 2000000,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E25,truncate,truncated to 2000000 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E25,rename,renamed to renamed_E25__s1_25_log.log,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E25,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E25,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E26,flip_byte,flipped lowest bit of byte 8000000,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E26,truncate,truncated to 8000000 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E26,rename,renamed to renamed_E26__s1_26_data.csv,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E26,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E26,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E27,flip_byte,flipped lowest bit of byte 60,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E27,truncate,truncated to 60 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E27,rename,renamed to renamed_E27__s1_27_image.png,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E27,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E27,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E28,flip_byte,flipped lowest bit of byte 115592,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E28,truncate,truncated to 115592 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E28,rename,renamed to renamed_E28__s1_28_bundle.zip,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E28,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E28,delete,deleted,NOT FOUND,MISSING,yes
+baseline_and_tamper,1,E29,flip_byte,flipped lowest bit of byte 2048,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E29,truncate,truncated to 2048 bytes,MISMATCH,TRUNCATED,yes
+baseline_and_tamper,1,E29,rename,renamed to renamed_E29__s1_29_blob.bin,NOT FOUND,RENAMED,yes
+baseline_and_tamper,1,E29,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+baseline_and_tamper,1,E29,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E00,flip_byte,flipped lowest bit of byte 1024,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E00,truncate,truncated to 1024 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E00,rename,renamed to renamed_E00__s2_00_doc.txt,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E00,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E00,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E01,flip_byte,flipped lowest bit of byte 512,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E01,truncate,truncated to 512 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E01,rename,renamed to renamed_E01__s2_01_log.log,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E01,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E01,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E02,flip_byte,flipped lowest bit of byte 2048,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E02,truncate,truncated to 2048 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E02,rename,renamed to renamed_E02__s2_02_data.csv,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E02,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E02,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E03,flip_byte,flipped lowest bit of byte 32528,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E03,truncate,truncated to 32528 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E03,rename,renamed to renamed_E03__s2_03_image.png,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E03,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E03,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E04,flip_byte,flipped lowest bit of byte 115586,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E04,truncate,truncated to 115586 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E04,rename,renamed to renamed_E04__s2_04_bundle.zip,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E04,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E04,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E05,flip_byte,flipped lowest bit of byte 524288,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E05,truncate,truncated to 524288 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E05,rename,renamed to renamed_E05__s2_05_blob.bin,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E05,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E05,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E06,flip_byte,flipped lowest bit of byte 524288,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E06,truncate,truncated to 524288 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E06,rename,renamed to renamed_E06__s2_06_doc.txt,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E06,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E06,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E07,flip_byte,flipped lowest bit of byte 250000,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E07,truncate,truncated to 250000 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E07,rename,renamed to renamed_E07__s2_07_log.log,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E07,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E07,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E08,flip_byte,flipped lowest bit of byte 8000000,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E08,truncate,truncated to 8000000 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E08,rename,renamed to renamed_E08__s2_08_data.csv,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E08,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E08,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E09,flip_byte,flipped lowest bit of byte 60,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E09,truncate,truncated to 60 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E09,rename,renamed to renamed_E09__s2_09_image.png,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E09,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E09,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E10,flip_byte,flipped lowest bit of byte 757,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E10,truncate,truncated to 757 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E10,rename,renamed to renamed_E10__s2_10_bundle.zip,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E10,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E10,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E11,flip_byte,flipped lowest bit of byte 2048,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E11,truncate,truncated to 2048 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E11,rename,renamed to renamed_E11__s2_11_blob.bin,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E11,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E11,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E12,flip_byte,flipped lowest bit of byte 32768,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E12,truncate,truncated to 32768 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E12,rename,renamed to renamed_E12__s2_12_doc.txt,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E12,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E12,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E13,flip_byte,flipped lowest bit of byte 150000,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E13,truncate,truncated to 150000 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E13,rename,renamed to renamed_E13__s2_13_log.log,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E13,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E13,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E14,flip_byte,flipped lowest bit of byte 1250000,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E14,truncate,truncated to 1250000 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E14,rename,renamed to renamed_E14__s2_14_data.csv,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E14,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E14,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E15,flip_byte,flipped lowest bit of byte 135224,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E15,truncate,truncated to 135224 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E15,rename,renamed to renamed_E15__s2_15_image.png,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E15,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E15,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E16,flip_byte,flipped lowest bit of byte 115604,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E16,truncate,truncated to 115604 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E16,rename,renamed to renamed_E16__s2_16_bundle.zip,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E16,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E16,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E17,flip_byte,flipped lowest bit of byte 8000000,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E17,truncate,truncated to 8000000 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E17,rename,renamed to renamed_E17__s2_17_blob.bin,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E17,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E17,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E18,flip_byte,flipped lowest bit of byte 3,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E18,truncate,truncated to 3 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E18,rename,renamed to renamed_E18__s2_18_doc.txt,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E18,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E18,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E19,flip_byte,flipped lowest bit of byte 512,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E19,truncate,truncated to 512 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E19,rename,renamed to renamed_E19__s2_19_log.log,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E19,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E19,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E20,flip_byte,flipped lowest bit of byte 2048,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E20,truncate,truncated to 2048 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E20,rename,renamed to renamed_E20__s2_20_data.csv,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E20,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E20,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E21,flip_byte,flipped lowest bit of byte 1061,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E21,truncate,truncated to 1061 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E21,rename,renamed to renamed_E21__s2_21_image.png,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E21,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E21,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E22,flip_byte,flipped lowest bit of byte 115573,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E22,truncate,truncated to 115573 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E22,rename,renamed to renamed_E22__s2_22_bundle.zip,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E22,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E22,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E23,flip_byte,flipped lowest bit of byte 524288,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E23,truncate,truncated to 524288 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E23,rename,renamed to renamed_E23__s2_23_blob.bin,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E23,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E23,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E24,flip_byte,flipped lowest bit of byte 524288,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E24,truncate,truncated to 524288 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E24,rename,renamed to renamed_E24__s2_24_doc.txt,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E24,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E24,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E25,flip_byte,flipped lowest bit of byte 2000000,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E25,truncate,truncated to 2000000 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E25,rename,renamed to renamed_E25__s2_25_log.log,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E25,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E25,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E26,flip_byte,flipped lowest bit of byte 8000000,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E26,truncate,truncated to 8000000 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E26,rename,renamed to renamed_E26__s2_26_data.csv,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E26,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E26,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E27,flip_byte,flipped lowest bit of byte 60,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E27,truncate,truncated to 60 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E27,rename,renamed to renamed_E27__s2_27_image.png,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E27,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E27,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E28,flip_byte,flipped lowest bit of byte 115622,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E28,truncate,truncated to 115622 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E28,rename,renamed to renamed_E28__s2_28_bundle.zip,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E28,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E28,delete,deleted,NOT FOUND,MISSING,yes
+held_out_second_corpus,2,E29,flip_byte,flipped lowest bit of byte 2048,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E29,truncate,truncated to 2048 bytes,MISMATCH,TRUNCATED,yes
+held_out_second_corpus,2,E29,rename,renamed to renamed_E29__s2_29_blob.bin,NOT FOUND,RENAMED,yes
+held_out_second_corpus,2,E29,replace,replaced with different content of the same size,MISMATCH,MODIFIED,yes
+held_out_second_corpus,2,E29,delete,deleted,NOT FOUND,MISSING,yes

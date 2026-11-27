@@ -1,0 +1,47 @@
+{
+  "tool_version": "0.1.0",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "runs": [
+    {
+      "label": "baseline_and_tamper",
+      "seed": 1,
+      "files": 30,
+      "total_bytes": 59112826,
+      "hash_throughput_mb_s": 91.0,
+      "hash_time_s": 0.65,
+      "verification_time_s": 0.208,
+      "verification_mb_s": 283.6,
+      "tamper_attempts": 150,
+      "tamper_detected": 150,
+      "detection_rate_pct": 100.0,
+      "unchanged_checks": 60,
+      "false_mismatches": 0,
+      "false_mismatch_rate_pct": 0.0,
+      "signature_valid_passes": true,
+      "signature_altered_rejected": true,
+      "chain_valid_passes": true,
+      "chain_altered_rejected": true
+    },
+    {
+      "label": "held_out_second_corpus",
+      "seed": 2,
+      "files": 30,
+      "total_bytes": 60844482,
+      "hash_throughput_mb_s": 111.2,
+      "hash_time_s": 0.547,
+      "verification_time_s": 0.187,
+      "verification_mb_s": 324.7,
+      "tamper_attempts": 150,
+      "tamper_detected": 150,
+      "detection_rate_pct": 100.0,
+      "unchanged_checks": 60,
+      "false_mismatches": 0,
+      "false_mismatch_rate_pct": 0.0,
+      "signature_valid_passes": true,
+      "signature_altered_rejected": true,
+      "chain_valid_passes": true,
+      "chain_altered_rejected": true
+    }
+  ]
+}

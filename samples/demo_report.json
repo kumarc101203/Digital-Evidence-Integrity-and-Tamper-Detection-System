@@ -1,0 +1,304 @@
+{
+  "case_id": "DEMO-001",
+  "generated_utc": "2026-11-27T18:14:45.040002Z",
+  "tool_version": "0.1.0",
+  "signature": {
+    "status": "VALID",
+    "key_id": "93a62d0c88a644b5",
+    "reason": "ok"
+  },
+  "chain": {
+    "ok": true,
+    "first_bad_event_id": null,
+    "reason": "ok"
+  },
+  "evidence": [
+    {
+      "case_id": "DEMO-001",
+      "evidence_id": "DEMO-E01",
+      "source": "generated benign corpus",
+      "examiner": "demo.examiner",
+      "acquisition_utc": "2026-11-27T18:14:44.573402Z",
+      "timezone": "UTC",
+      "original_name": "s7_01_log.log",
+      "stored_name": "DEMO-E01__s7_01_log.log",
+      "byte_size": 1024,
+      "media_type": "application/octet-stream",
+      "sha256": "bad91d192a8c9db9c3ed1c9250fe19c6ccaa812bcc60318924eef706914ba525",
+      "sha512": "e9503d3ba7840f98e87ba67a14addf15641ac343b632789b4c17bc08590a6fd94df52684fe5d3937fe2b33d1e3c25bbfbce666ee76b512303abe74fcb373c91f",
+      "notes": ""
+    },
+    {
+      "case_id": "DEMO-001",
+      "evidence_id": "DEMO-E02",
+      "source": "generated benign corpus",
+      "examiner": "demo.examiner",
+      "acquisition_utc": "2026-11-27T18:14:44.628133Z",
+      "timezone": "UTC",
+      "original_name": "s7_02_data.csv",
+      "stored_name": "DEMO-E02__s7_02_data.csv",
+      "byte_size": 4096,
+      "media_type": "application/vnd.ms-excel",
+      "sha256": "ff9323196c16f1637258d37ea2d7458ffb1b9129e1bcc30619508789f4b6a7c3",
+      "sha512": "42bb2bbd551d5c738957591a464f98871aa22672d5238c42b6b959a7267b2acf16a40ddde2bd51cbcb0953c6bf7f50a2b7a6a3f700912f93caff4e37192e9058",
+      "notes": ""
+    },
+    {
+      "case_id": "DEMO-001",
+      "evidence_id": "DEMO-E03",
+      "source": "generated benign corpus",
+      "examiner": "demo.examiner",
+      "acquisition_utc": "2026-11-27T18:14:44.670331Z",
+      "timezone": "UTC",
+      "original_name": "s7_03_image.png",
+      "stored_name": "DEMO-E03__s7_03_image.png",
+      "byte_size": 65057,
+      "media_type": "image/png",
+      "sha256": "35b3392cb6908472c61dab2886744bce713407f5f451f3989863a773e6b249f6",
+      "sha512": "5ad045dd4b3c79f3f9359b4cbd2846b4bd7caf4da5eecf1465b51bc9c037ceeb72a01c1a0afb80fa3ecb4bc5294cc68946a0707025b3759c50135ea20e86c441",
+      "notes": ""
+    },
+    {
+      "case_id": "DEMO-001",
+      "evidence_id": "DEMO-E04",
+      "source": "generated benign corpus",
+      "examiner": "demo.examiner",
+      "acquisition_utc": "2026-11-27T18:14:44.692463Z",
+      "timezone": "UTC",
+      "original_name": "s7_09_image.png",
+      "stored_name": "DEMO-E04__s7_09_image.png",
+      "byte_size": 120,
+      "media_type": "image/png",
+      "sha256": "1c3d9913c71046e6f4735ad4bb6220605ac5efe8f21d70b31579b20defda6a17",
+      "sha512": "6fec4f2682b6358f53ebc380c679676a3bc990dbae49550fb85caa863e8c97905966f64080fe72c999e447af1b42e42b9583d80f576a20b44c171f208c9da4ef",
+      "notes": ""
+    },
+    {
+      "case_id": "DEMO-001",
+      "evidence_id": "DEMO-E05",
+      "source": "generated benign corpus",
+      "examiner": "demo.examiner",
+      "acquisition_utc": "2026-11-27T18:14:44.716452Z",
+      "timezone": "UTC",
+      "original_name": "s7_10_bundle.zip",
+      "stored_name": "DEMO-E05__s7_10_bundle.zip",
+      "byte_size": 1508,
+      "media_type": "application/x-zip-compressed",
+      "sha256": "c345aabbad32bf7f85a73ab1a7c9ccbe7d7105667480cb8b7f210da963697e28",
+      "sha512": "32efb12ede7666108cf4a0c9f86b6230d702270d6d6c9f8bcada47bd7f9758bb8260e1a7c0b1e3b3de58b0c3964635fb0b85c1d7fa3835fd57d1d62300849a4a",
+      "notes": ""
+    },
+    {
+      "case_id": "DEMO-001",
+      "evidence_id": "DEMO-E06",
+      "source": "generated benign corpus",
+      "examiner": "demo.examiner",
+      "acquisition_utc": "2026-11-27T18:14:44.739015Z",
+      "timezone": "UTC",
+      "original_name": "s7_11_blob.bin",
+      "stored_name": "DEMO-E06__s7_11_blob.bin",
+      "byte_size": 4096,
+      "media_type": "application/octet-stream",
+      "sha256": "2f65ea253faefe5bb54ecd911f1357cfd79c66a407a8e1b9652fd6f683be0e31",
+      "sha512": "d01ffa14fda8fbd37428d6eb882adfbf6dcaaeab4fad36b098952f2c3daaf1560d440026a183ec72345a78cdb03ec95abe57817bf7647283b14524e12bd07f9d",
+      "notes": ""
+    }
+  ],
+  "verification": [
+    {
+      "evidence_id": "DEMO-E01",
+      "stored_name": "DEMO-E01__s7_01_log.log",
+      "expected_sha256": "bad91d192a8c9db9c3ed1c9250fe19c6ccaa812bcc60318924eef706914ba525",
+      "expected_size": 1024,
+      "actual_sha256": "bad91d192a8c9db9c3ed1c9250fe19c6ccaa812bcc60318924eef706914ba525",
+      "actual_size": 1024,
+      "renamed_to": null,
+      "status": "MATCH",
+      "detail": "UNCHANGED"
+    },
+    {
+      "evidence_id": "DEMO-E02",
+      "stored_name": "DEMO-E02__s7_02_data.csv",
+      "expected_sha256": "ff9323196c16f1637258d37ea2d7458ffb1b9129e1bcc30619508789f4b6a7c3",
+      "expected_size": 4096,
+      "actual_sha256": "ff9323196c16f1637258d37ea2d7458ffb1b9129e1bcc30619508789f4b6a7c3",
+      "actual_size": 4096,
+      "renamed_to": null,
+      "status": "MATCH",
+      "detail": "UNCHANGED"
+    },
+    {
+      "evidence_id": "DEMO-E03",
+      "stored_name": "DEMO-E03__s7_03_image.png",
+      "expected_sha256": "35b3392cb6908472c61dab2886744bce713407f5f451f3989863a773e6b249f6",
+      "expected_size": 65057,
+      "actual_sha256": "35b3392cb6908472c61dab2886744bce713407f5f451f3989863a773e6b249f6",
+      "actual_size": 65057,
+      "renamed_to": null,
+      "status": "MATCH",
+      "detail": "UNCHANGED"
+    },
+    {
+      "evidence_id": "DEMO-E04",
+      "stored_name": "DEMO-E04__s7_09_image.png",
+      "expected_sha256": "1c3d9913c71046e6f4735ad4bb6220605ac5efe8f21d70b31579b20defda6a17",
+      "expected_size": 120,
+      "actual_sha256": "1c3d9913c71046e6f4735ad4bb6220605ac5efe8f21d70b31579b20defda6a17",
+      "actual_size": 120,
+      "renamed_to": null,
+      "status": "MATCH",
+      "detail": "UNCHANGED"
+    },
+    {
+      "evidence_id": "DEMO-E05",
+      "stored_name": "DEMO-E05__s7_10_bundle.zip",
+      "expected_sha256": "c345aabbad32bf7f85a73ab1a7c9ccbe7d7105667480cb8b7f210da963697e28",
+      "expected_size": 1508,
+      "actual_sha256": "c345aabbad32bf7f85a73ab1a7c9ccbe7d7105667480cb8b7f210da963697e28",
+      "actual_size": 1508,
+      "renamed_to": null,
+      "status": "MATCH",
+      "detail": "UNCHANGED"
+    },
+    {
+      "evidence_id": "DEMO-E06",
+      "stored_name": "DEMO-E06__s7_11_blob.bin",
+      "expected_sha256": "2f65ea253faefe5bb54ecd911f1357cfd79c66a407a8e1b9652fd6f683be0e31",
+      "expected_size": 4096,
+      "actual_sha256": "2f65ea253faefe5bb54ecd911f1357cfd79c66a407a8e1b9652fd6f683be0e31",
+      "actual_size": 4096,
+      "renamed_to": null,
+      "status": "MATCH",
+      "detail": "UNCHANGED"
+    }
+  ],
+  "custody_events": [
+    {
+      "event_id": 1,
+      "evidence_id": "DEMO-E01",
+      "actor": "demo.examiner",
+      "action": "REGISTER",
+      "timestamp_utc": "2026-11-27T18:14:44.603654Z",
+      "reason": "sha256=bad91d192a8c9db9c3ed1c9250fe19c6ccaa812bcc60318924eef706914ba525 size=1024",
+      "previous_event_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "5bea4d47517897400795d4cca0660a2610b82f93d1a24887f0ac5480c1fb15d2"
+    },
+    {
+      "event_id": 2,
+      "evidence_id": "DEMO-E02",
+      "actor": "demo.examiner",
+      "action": "REGISTER",
+      "timestamp_utc": "2026-11-27T18:14:44.631508Z",
+      "reason": "sha256=ff9323196c16f1637258d37ea2d7458ffb1b9129e1bcc30619508789f4b6a7c3 size=4096",
+      "previous_event_hash": "5bea4d47517897400795d4cca0660a2610b82f93d1a24887f0ac5480c1fb15d2",
+      "event_hash": "4a60a93bae76c5e8ea980b2e5768961349c7da11b14cfe7973a912b1d89d5874"
+    },
+    {
+      "event_id": 3,
+      "evidence_id": "DEMO-E03",
+      "actor": "demo.examiner",
+      "action": "REGISTER",
+      "timestamp_utc": "2026-11-27T18:14:44.670331Z",
+      "reason": "sha256=35b3392cb6908472c61dab2886744bce713407f5f451f3989863a773e6b249f6 size=65057",
+      "previous_event_hash": "4a60a93bae76c5e8ea980b2e5768961349c7da11b14cfe7973a912b1d89d5874",
+      "event_hash": "63b04bdc9e6f0e991426cfd97fca6ca4092d34f66c51e4ae7338ccab62306b5e"
+    },
+    {
+      "event_id": 4,
+      "evidence_id": "DEMO-E04",
+      "actor": "demo.examiner",
+      "action": "REGISTER",
+      "timestamp_utc": "2026-11-27T18:14:44.692463Z",
+      "reason": "sha256=1c3d9913c71046e6f4735ad4bb6220605ac5efe8f21d70b31579b20defda6a17 size=120",
+      "previous_event_hash": "63b04bdc9e6f0e991426cfd97fca6ca4092d34f66c51e4ae7338ccab62306b5e",
+      "event_hash": "f867443430ff0c20d4e79e3168e0efb2fff9de174b35d8286704414215081348"
+    },
+    {
+      "event_id": 5,
+      "evidence_id": "DEMO-E05",
+      "actor": "demo.examiner",
+      "action": "REGISTER",
+      "timestamp_utc": "2026-11-27T18:14:44.718736Z",
+      "reason": "sha256=c345aabbad32bf7f85a73ab1a7c9ccbe7d7105667480cb8b7f210da963697e28 size=1508",
+      "previous_event_hash": "f867443430ff0c20d4e79e3168e0efb2fff9de174b35d8286704414215081348",
+      "event_hash": "0f4ad71bfae8f1c8e11d7f4505a74ec923efc78eac1e95c1decc16eee5c7319c"
+    },
+    {
+      "event_id": 6,
+      "evidence_id": "DEMO-E06",
+      "actor": "demo.examiner",
+      "action": "REGISTER",
+      "timestamp_utc": "2026-11-27T18:14:44.741017Z",
+      "reason": "sha256=2f65ea253faefe5bb54ecd911f1357cfd79c66a407a8e1b9652fd6f683be0e31 size=4096",
+      "previous_event_hash": "0f4ad71bfae8f1c8e11d7f4505a74ec923efc78eac1e95c1decc16eee5c7319c",
+      "event_hash": "9eb22fea573b1390dfde3e85e06f78bc9d8ea8dd0211e332b902ef21f8c40fc7"
+    },
+    {
+      "event_id": 8,
+      "evidence_id": "DEMO-E01",
+      "actor": "demo.examiner",
+      "action": "VERIFY",
+      "timestamp_utc": "2026-11-27T18:14:44.784614Z",
+      "reason": "MATCH/UNCHANGED: sample generation",
+      "previous_event_hash": "0f1b2ba42f792c23a1a056a7649056048462589d3f3d97db1f5a09526ca89ed0",
+      "event_hash": "94478d50060349eab081e63d0fa0c6fb7eb33d12c6594754e30e9e7734f0c3f6"
+    },
+    {
+      "event_id": 9,
+      "evidence_id": "DEMO-E02",
+      "actor": "demo.examiner",
+      "action": "VERIFY",
+      "timestamp_utc": "2026-11-27T18:14:44.784614Z",
+      "reason": "MATCH/UNCHANGED: sample generation",
+      "previous_event_hash": "94478d50060349eab081e63d0fa0c6fb7eb33d12c6594754e30e9e7734f0c3f6",
+      "event_hash": "ccc7c1bd4988ff2ba32cdadf9476ab19125ee069a96e98ce2829401686b2ecc2"
+    },
+    {
+      "event_id": 10,
+      "evidence_id": "DEMO-E03",
+      "actor": "demo.examiner",
+      "action": "VERIFY",
+      "timestamp_utc": "2026-11-27T18:14:44.791569Z",
+      "reason": "MATCH/UNCHANGED: sample generation",
+      "previous_event_hash": "ccc7c1bd4988ff2ba32cdadf9476ab19125ee069a96e98ce2829401686b2ecc2",
+      "event_hash": "9f550bb50626d6377a262941cc894b6c600acf939674838190de7125f6fe39c9"
+    },
+    {
+      "event_id": 11,
+      "evidence_id": "DEMO-E04",
+      "actor": "demo.examiner",
+      "action": "VERIFY",
+      "timestamp_utc": "2026-11-27T18:14:44.791569Z",
+      "reason": "MATCH/UNCHANGED: sample generation",
+      "previous_event_hash": "9f550bb50626d6377a262941cc894b6c600acf939674838190de7125f6fe39c9",
+      "event_hash": "cd6f5fc7d805eaca5140c2d80fa428fc736c553cd87dc6b6efa927dd973559e4"
+    },
+    {
+      "event_id": 12,
+      "evidence_id": "DEMO-E05",
+      "actor": "demo.examiner",
+      "action": "VERIFY",
+      "timestamp_utc": "2026-11-27T18:14:44.797560Z",
+      "reason": "MATCH/UNCHANGED: sample generation",
+      "previous_event_hash": "cd6f5fc7d805eaca5140c2d80fa428fc736c553cd87dc6b6efa927dd973559e4",
+      "event_hash": "7447ae8af88808f5932d3e81e526523b798a7c8bf53501182bf6c9cee9cb20c9"
+    },
+    {
+      "event_id": 13,
+      "evidence_id": "DEMO-E06",
+      "actor": "demo.examiner",
+      "action": "VERIFY",
+      "timestamp_utc": "2026-11-27T18:14:44.797560Z",
+      "reason": "MATCH/UNCHANGED: sample generation",
+      "previous_event_hash": "7447ae8af88808f5932d3e81e526523b798a7c8bf53501182bf6c9cee9cb20c9",
+      "event_hash": "86bb651e9c364cc35f6679681065002e7a0327b7f7e50ceace6f6fe1bf437c64"
+    }
+  ],
+  "limitations": [
+    "A matching hash proves the bytes equal the recorded digest, not authorship, lawful acquisition or truthfulness.",
+    "Append-only is enforced by SQLite triggers and a hash chain; it is not immutable without OS access controls and backups.",
+    "Hash chain and signature detect tampering after registration; they cannot prove the evidence was untouched before registration.",
+    "Timestamps come from the local system clock and are not externally attested.",
+    "Read-only attribute on originals is a safeguard that the file owner can clear."
+  ]
+}
