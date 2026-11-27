@@ -18,6 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+ui = ["streamlit>=1.35"]
 
 [project.scripts]
 b1 = "b1evidence.cli:main"

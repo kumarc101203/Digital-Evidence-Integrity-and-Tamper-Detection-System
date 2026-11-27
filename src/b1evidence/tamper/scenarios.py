@@ -93,3 +93,31 @@ def delete(root, stored_name: str) -> str:
 
 
 APPLY = {"flip_byte": flip_byte, "truncate": truncate, "rename": rename, "replace": replace, "delete": delete}
+
+
+def run_demo(root, case_id: str, actor: str) -> list[dict]:
+    """Apply every scenario to the first evidence file of a case in a temp disposable copy and verify each.
+
+    Returns one dict per scenario: scenario, action, status, detail, expected, detected. Nothing in root changes.
+    """
+    import tempfile
+    from ..ingest import registry
+    from ..manifest.signing import read_envelope
+    from ..verify.verifier import manifest_path, verify_case
+    ev = registry.list_evidence(root, case_id)
+    if not ev:
+        raise B1Error("no evidence for this case")
+    target = ev[0]["stored_name"]
+    pub = Paths(root).keys / f"{read_envelope(manifest_path(root, case_id))['key_id']}.pub.pem"
+    rows = []
+    with tempfile.TemporaryDirectory() as tmp:
+        work = make_disposable(root, Path(tmp) / "case")
+        for name in SCENARIOS:
+            note = APPLY[name](work, target)
+            res = verify_case(work, case_id, actor, f"tamper-demo {name}", public_key_path=pub, record=False)
+            r = [x for x in res["results"] if x["stored_name"] == target][0]
+            rows.append({"scenario": name, "action": note, "status": r["status"], "detail": r["detail"],
+                         "expected": EXPECTED_DETAIL[name],
+                         "detected": r["status"] != "MATCH" and r["detail"] == EXPECTED_DETAIL[name]})
+            restore(work, root, target)
+    return rows

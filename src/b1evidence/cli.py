@@ -1,4 +1,4 @@
-"""Command line interface (argparse). Exit codes: 0 ok, 1 verification problem, 2 usage/input error."""
+﻿"""Command line interface (argparse). Exit codes: 0 ok, 1 verification problem, 2 usage/input error."""
 from __future__ import annotations
 
 import argparse
@@ -57,37 +57,31 @@ def _parser() -> argparse.ArgumentParser:
     t.add_argument("--actor", required=True)
     s = sub.add_parser("serve", help="run the local Flask API on 127.0.0.1")
     s.add_argument("--port", type=int, default=5000)
+    u = sub.add_parser("ui", help="launch the optional Streamlit UI on 127.0.0.1 (needs pip install -e .[ui])")
+    u.add_argument("--port", type=int, default=8501)
     return p
 
 
 def _tamper_demo(args) -> int:
-    import shutil
-    import tempfile
-    from pathlib import Path
-    from .tamper import scenarios as sc
-    ev = registry.list_evidence(args.root, args.case)
-    if not ev:
-        raise B1Error("no evidence for this case")
+    from .tamper.scenarios import run_demo
     bad = 0
-    with tempfile.TemporaryDirectory() as tmp:
-        work = sc.make_disposable(args.root, Path(tmp) / "case")
-        for name in sc.SCENARIOS:
-            target = ev[0]["stored_name"]
-            note = sc.APPLY[name](work, target)
-            res = verify_case(work, args.case, args.actor, f"tamper-demo {name}",
-                              public_key_path=_pub(args.root, args.case), record=False)
-            r = [x for x in res["results"] if x["stored_name"] == target][0]
-            ok = r["status"] != "MATCH" and r["detail"] == sc.EXPECTED_DETAIL[name]
-            bad += not ok
-            print(f"{name:10} {note:50} -> {r['status']} / {r['detail']} {'(detected)' if ok else '(NOT DETECTED)'}")
-            sc.restore(work, args.root, target)
+    for r in run_demo(args.root, args.case, args.actor):
+        bad += not r["detected"]
+        print(f"{r['scenario']:10} {r['action']:50} -> {r['status']} / {r['detail']} {'(detected)' if r['detected'] else '(NOT DETECTED)'}")
     return 1 if bad else 0
 
-
-def _pub(root, case_id):
-    from .manifest.signing import read_envelope
-    from .verify.verifier import manifest_path
-    return Paths(root).keys / f"{read_envelope(manifest_path(root, case_id))['key_id']}.pub.pem"
+def _ui(args) -> int:
+    import importlib.util
+    import os
+    import subprocess
+    from pathlib import Path
+    if importlib.util.find_spec("streamlit") is None:
+        raise B1Error("Streamlit is not installed; run: pip install -e \".[ui]\"")
+    app = Path(__file__).parent / "ui" / "app.py"
+    env = dict(os.environ, B1_UI_ROOT=str(args.root))
+    return subprocess.call([sys.executable, "-m", "streamlit", "run", str(app), "--server.address", "127.0.0.1",
+                            "--server.port", str(args.port), "--server.headless", "true",
+                            "--browser.gatherUsageStats", "false"], env=env)
 
 
 def _run(args) -> int:
@@ -148,6 +142,8 @@ def _run(args) -> int:
     elif args.cmd == "serve":
         from .api.app import run
         run(args.root, args.port)
+    elif args.cmd == "ui":
+        return _ui(args)
     return 0
 
 
