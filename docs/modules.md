@@ -8,7 +8,7 @@ Dependency direction: `cli`/`api` -> `verify`, `report`, `manifest`, `ingest`, `
 
 | Module | Purpose |
 |---|---|
-| `__init__.py` | Defines `__version__` (`0.1.0`). |
+| `__init__.py` | Defines `__version__` (`0.2.0`). |
 | `__main__.py` | `python -m b1evidence` calls `cli.main`. |
 | `config.py` | Shared constants, paths and validation. |
 | `cli.py` | argparse CLI; see [usage-cli.md](usage-cli.md). |
@@ -115,3 +115,22 @@ Only runs on a disposable copy (a directory containing the marker file `.b1_disp
 | `scripts/validate.py` | Full validation; see [test-and-validation-report.md](test-and-validation-report.md). |
 | `scripts/make_sample.py` | Rebuilds `samples/` with a throwaway key. |
 | `scripts/ui_screenshots.py` | Maintainer helper: captures `docs/screenshots/*.png` from a running UI with Playwright (not a project dependency). |
+
+## Added in 0.2.0
+
+| Module | Public items |
+|---|---|
+| `rbac.py` | `ROLES`, `PERMISSIONS`, `load_users`, `enabled`, `require(root, actor, permission)`, `add_user`, `remove_user`, `list_users`, `user_for_token`, `hash_token`, `Forbidden` (a `B1Error`). |
+| `custody/merkle.py` | Root over event hashes, inclusion proof, `verify_proof`. Leaf = SHA-256(0x00 + event hash bytes), node = SHA-256(0x01 + left + right). |
+| `manifest/timestamp.py` | `TimestampProvider` protocol, `Rfc3161Provider(url)`, a mock provider, `verify_timestamp`. No new dependency. |
+| `manifest/keys.py` | `rotate_keypair(keys_dir)`, `list_keys(keys_dir)`. |
+| `manifest/service.py` | `create_manifest(..., timestamper=None)`. |
+| `manifest/signing.py` | `build_manifest` adds `merkle_root` and `merkle_leaf_count`. |
+| `verify/verifier.py` | `verify_case` result gains `merkle: {ok, reason}`; `record=False` is exposed as `--no-record`. |
+| `report/exporters.py` | `sign_file`, `verify_file_signature`; `export_all(..., sign=False)`. |
+| `ingest/hashing.py` | `stream_hash(path, chunk_size, progress=None)`. |
+| `ops/backup.py` | `backup(root, dest)`, `restore(root, src)`; `backup_manifest.json`. |
+| `ops/audit.py` | `audit(root, cases, actor, record=True, out=None)` returns `(ok, report, path)`. |
+| `api/app.py` | `create_app(root)` with auth, RBAC, `/whoami`, `/audit/<case>`, `sign=1`; `run(root, port, host)`. |
+| `ui/app.py` | `Operations` page. |
+Scripts: `scripts/check_docs.py` (docs link and command checker), `scripts/make_architecture_png.py`, `scripts/schedule/*`.

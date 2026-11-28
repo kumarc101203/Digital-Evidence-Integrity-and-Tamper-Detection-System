@@ -6,7 +6,7 @@
 |---|---|
 | `.venv\Scripts\Activate.ps1 cannot be loaded because running scripts is disabled on this system` | PowerShell execution policy. Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once (no administrator rights needed), or run for one session only: `Set-ExecutionPolicy -Scope Process Bypass`. Or skip activation and call `.venv\Scripts\python` and `.venv\Scripts\b1` directly. |
 | `py` is not recognised | Install Python 3.11+ from python.org with the "py launcher" option, or use `python -m venv .venv` if `python --version` shows 3.11 or newer. |
-| `b1` is not recognised | The venv is not active (prompt lacks `(.venv)`), or the install step was skipped. Activate, then `pip install -e ".[dev]"`. Fallback: `python -m b1evidence <command>`. |
+| `b1` is not recognised | The venv is not active (prompt lacks `(.venv)`), or the install step was skipped. Activate, then `pip install -e ".[dev,ui]"`. Fallback: `python -m b1evidence <command>`. |
 | `PermissionError` or "Access is denied" when deleting `workspace\evidence_original_readonly\...` | Originals carry the read-only attribute on purpose. Clear it first: `attrib -R workspace\evidence_original_readonly\* /S`, or `Remove-Item -Recurse -Force workspace`. |
 | Appending to an original fails with "Access to the path is denied" | Same attribute. For a deliberate test on a **copy**: `attrib -R <file>`. Never do this on the real workspace. |
 | `venv` creation fails with `Permission denied` on `python.exe` | Antivirus or an indexer locks the file. Delete `.venv` and retry. If `pip` is missing: `.venv\Scripts\python -m ensurepip --upgrade`. |
@@ -49,10 +49,28 @@
 
 **Can I use my own evidence files?** Yes: `b1 register --case C1 --id E1 --file <path> --examiner <name>`. Keep real evidence and `workspace/` out of git.
 
-**Is it safe to expose the API?** No. It has no authentication and binds to `127.0.0.1` only.
+**Is it safe to expose the API?** Not as shipped. By default it binds to `127.0.0.1` with no authentication. If you set `B1_API_TOKEN` you can bind another address, but put TLS in front of it because the token travels in a header.
 
 **Where are the PDF and CSV reports?** `workspace/reports/` after `b1 export`.
 
 **Why is the manifest signed by one key only?** See [key-management.md](key-management.md) and [limitations.md](limitations.md).
 
 **Is this court-ready?** No. It is a prototype for learning; see [limitations.md](limitations.md), item 10.
+
+## 0.2.0 errors
+
+| Message or symptom | Cause and fix |
+|---|---|
+| `error: access denied: unknown actor ... (RBAC is on; ...)` | `<root>/users.json` exists. Pass `--actor <listed user>` or set `B1_ACTOR`. Delete `users.json` only if you really want RBAC off. |
+| `error: access denied: role 'reviewer' may not use 'register'` | The role lacks that permission; see the table in [usage-cli.md](usage-cli.md). |
+| `error: the first user must have role admin` | `b1 user add` on a root without `users.json` needs `--role admin`. |
+| `cannot read .../users.json` | The file is malformed. B1 fails closed instead of turning RBAC off; fix or restore the file. |
+| API returns `401 {"error": "unauthorized"}` | `B1_API_TOKEN` or a user token is configured. Send `Authorization: Bearer <token>`. |
+| API returns 403 on `/audit/<case>` | The default API role `examiner` has no `audit` permission. Set `B1_API_ROLE=admin` or `reviewer`, or use a user token. |
+| `b1 serve --host 0.0.0.0` exits 2 | A non-loopback address needs `B1_API_TOKEN`. |
+| `refusing to restore: ... custody.db already exists` | `b1 restore` only fills a root with no database. Use a new `--root`. |
+| Backup destination refused | `--dest` must be new or empty. |
+| `b1 audit` exits 2 with `no manifests to audit` | Sign a case first (`b1 manifest`). |
+| `merkle: FAIL` in `b1 verify` | The signed Merkle root does not match the ledger. Treat it like a chain failure and compare with a backup. |
+| `verify-timestamp` fails | No `.tsr` for that case, the status is not granted, or the token lacks the manifest digest. Re-run `manifest --timestamp-url` after the manifest changes. |
+| Old manifest fails after `rotate-key` | Keep `keys/<old_id>.pub.pem`; or pass it with `--public-key`. Rotation keeps old public keys. |

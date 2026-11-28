@@ -127,7 +127,7 @@ Output: `(True, 'ok')`. This needs `b1evidence` installed. Hashes in the manifes
 
 ## 6. Use the API from other tools
 
-Goal: call B1 from a ticketing script or dashboard on the same machine. The API has no authentication and binds `127.0.0.1` only; do not expose it.
+Goal: call B1 from a ticketing script or dashboard on the same machine. The API binds `127.0.0.1` by default. Set `B1_API_TOKEN` (and send `Authorization: Bearer ...`) if anything else on the machine can reach the port; do not expose it without TLS.
 
 ```powershell
 b1 serve --port 5000
@@ -182,10 +182,24 @@ These are the PDF's stated limits plus the ones found in this repository ([limit
 - **Anything before registration.** B1 cannot show a file was unchanged before it was registered.
 - **Append-only is not immutable.** Anyone with write access to `custody.db` can drop the triggers or replace the file. Permissions, backups and off-host copies of signed manifests provide the real protection.
 - **Tail truncation.** Events added after the last signed manifest can be deleted without detection. Sign after each batch and keep manifests elsewhere.
-- **No identity.** `actor` is typed text. There is no login, no RBAC, and the API has no authentication.
+- **Weak identity.** On the CLI and in the UI `actor` is typed text. Opt-in RBAC (`users.json`) authorises a declared name, it does not authenticate it. Only API bearer tokens mapped to users bind an identity, and only when you enable them.
 - **Time.** Timestamps come from the local clock and are not attested by a third party.
 - **Read-only flag.** The owner can clear it. It is a safeguard, not security.
 - **Renamed and modified.** A file changed and renamed at once is reported `MISSING`, not `RENAMED`.
 - **Tested cases only.** 100 % detection was measured for five scenarios on generated corpora (one flipped bit, truncation, rename, replacement, deletion). Metadata-only changes that leave bytes alone, such as timestamps or NTFS alternate data streams, are not covered.
 - **No real dataset.** No NIST CFReDS data has been used. Results come from generated files.
 - **Not certified.** It has had no independent review or legal accreditation. NIST SP 800-86 dates from 2006; check current legal and organisational rules before real casework.
+
+## Added in 0.2.0
+
+### Scheduled audit
+Goal: find tampering without a human starting a verification. Edit `scripts/schedule/b1-audit.ps1` (Windows Task Scheduler, or import `b1-audit-task.xml`) or `scripts/schedule/b1-audit.cron` (Linux/macOS). The job runs `b1 --root <root> audit --all --actor scheduled-audit`, writes `reports/audit_<utc>.json` and exits 1 when any case fails; wire that exit code to mail or monitoring. Add `--no-record` to keep the ledger unchanged. The XML task file is untested with `schtasks`. Limit: an audit run on the same host as the evidence cannot detect an attacker who also controls the host; keep signed manifests and backups elsewhere.
+
+### RBAC lab
+Goal: show that a reviewer can check evidence but not change it. `b1 user add --name root --role admin`, set `B1_ACTOR=root`, add `alice` (examiner) and `bob` (reviewer), then show `b1 register ... --actor bob` failing with exit 2 while `b1 audit --actor bob` passes. Teach the limit at the same time: the CLI trusts the name you type, so this is authorisation of a declared identity, not authentication. Tokens in `users.json` plus the API are the stronger path.
+
+### Signed report handoff
+Goal: give a client or court a report that proves it was not edited after export. Run `b1 export --case C --actor A --format all --sign`, send the report files, their `.sig` files and `keys/<key_id>.pub.pem` (through a separate trusted channel). The recipient runs `b1 verify-report --file C_report.pdf --public-key <pub.pem>`. The signature covers file bytes, so any edit fails. It proves integrity since export, not that the evidence itself is genuine.
+
+### Inclusion proof for one custody event
+Goal: show an event was in the signed ledger without sending the whole database. `b1 merkle-proof --event-id N --case C` prints the leaf hash, the sibling path and the signed root. A third party recomputes the root from those hashes.

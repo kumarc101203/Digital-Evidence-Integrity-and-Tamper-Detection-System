@@ -7,19 +7,19 @@ Every requirement in `B1.pdf` (handbook pages 3 and 4; the PDF is not redistribu
 - **Partial**: some of it is done; the rest is a user to-do.
 - **Not done**: nothing in the repository covers it.
 
-Claims were checked against the code and by running `pytest` (35 passed), `python scripts/validate.py` (`RESULT: PASS`) and the Streamlit app in a fresh virtual environment on Windows, Python 3.11.9.
+Claims were checked against the code and by running `pytest` (76 passed at 0.2.0; 35 at 0.1.0), `python scripts/validate.py` (`RESULT: PASS`) and the Streamlit app in a fresh virtual environment on Windows, Python 3.11.9.
 
 ## Summary
 
 | Status | Count |
 |---|---|
-| Done | 48 |
-| Adapted | 4 |
+| Done | 49 |
+| Adapted | 3 |
 | Partial | 3 |
 | Not done | 2 |
 | **Total** | **57** |
 
-Real gaps (all need the user, not code): one NIST CFReDS data set (placeholder only), the short demo video, the GitHub release, and key backup/rotation, which exists as documentation only (allowed by the PDF, which says "document").
+Real gaps (all need the user, not code): one NIST CFReDS data set (placeholder only, reason recorded), the short demo video and the GitHub release. Key backup and rotation are documented and, since 0.2.0, rotation has a command (`b1 rotate-key`). The strict tick-box count is in [CHECKLIST.md](CHECKLIST.md).
 
 ## Header, objective, stack, prerequisites, data plan
 
@@ -75,7 +75,7 @@ Real gaps (all need the user, not code): one NIST CFReDS data set (placeholder o
 | 33 | B5: Ed25519 key pair for examiner/lab role | Done | `b1 keygen` | |
 | 34 | B5: sign a canonical JSON manifest | Done | `manifest/canonical.py`, `signing.py` | |
 | 35 | B5: public key and key id stored separately | Done | `keys/<key_id>.pub.pem`, `key_id.txt`; manifest records `key_id` | |
-| 36 | B5: document key backup and rotation | Done | [key-management.md](key-management.md) | Documentation only, as the PDF asks; no rotation command. |
+| 36 | B5: document key backup and rotation | Done | [key-management.md](key-management.md) | Documentation as the PDF asks; `b1 rotate-key` and `b1 keys` added in 0.2.0. |
 | 37 | B5: never embed private keys in source | Done | keys generated at runtime; test 19 | |
 | 38 | B6: API/CLI functions to register, list, verify, export | Done | CLI `register/list/verify/export`; API `POST/GET /evidence`, `/verify`, `/export`; UI pages | |
 | 39 | B6: recalculate hash and compare with the signed manifest | Done | `verify/verifier.py` uses manifest values, not the DB | |
@@ -93,7 +93,7 @@ Real gaps (all need the user, not code): one NIST CFReDS data set (placeholder o
 |---|---|---|---|---|
 | 47 | M1: research question, threat model, dataset source/release, access terms, ground truth, lab boundary | Done | [threat-model.md](threat-model.md) (research question and lab boundary section added in this revision), `data/README.md` | Access terms apply to the CFReDS gap only. |
 | 48 | M2: environment, one small sample ingested, provenance, first end-to-end run | Done | [HOW_TO_RUN.md](HOW_TO_RUN.md), `samples/` | |
-| 49 | M3: core functions, analyst output, tests for normal and negative cases | Done | 35 tests incl. rejections, chain breaks, wrong key, traversal | |
+| 49 | M3: core functions, analyst output, tests for normal and negative cases | Done | 76 tests incl. rejections, chain breaks, wrong key, traversal, RBAC, API auth | |
 | 50 | M4: held-out experiments, metrics, defect fixes, reproducible demo, report, GitHub release | Partial | `scripts/validate.py`, `results/`, [test-and-validation-report.md](test-and-validation-report.md) | No GitHub release or tag yet (user to-do). |
 
 ## C. Validation and experiment design
@@ -108,8 +108,8 @@ Real gaps (all need the user, not code): one NIST CFReDS data set (placeholder o
 
 | # | PDF requirement | Status | Evidence | Note |
 |---|---|---|---|---|
-| 54 | D: README, `docs/architecture.png`, `docs/threat-model.md`, `data/README.md`, `configs/`, `src/ingest`, `src/normalize`, `src/detect_or_analyze`, `src/report`, `tests/`, `notebooks/`, `results/`, `pyproject.toml`, `.gitignore` | Adapted | repo root; mapping in [design-decisions.md](design-decisions.md) | `normalize` â†’ `custody`, `detect_or_analyze` â†’ `verify`, package under `src/b1evidence/`, SVG instead of PNG, `notebooks/` holds only a README. |
-| 55 | E: GitHub repository; architecture diagram; data dictionary; signed sample manifest; test corpus description; unit tests; tamper-test results; sample forensic report; setup guide | Adapted | GitHub `main`; `docs/architecture.svg`; [data-dictionary.md](data-dictionary.md); `samples/demo_case.manifest.json`; [test-corpus.md](test-corpus.md); `tests/`; [tamper-test-results.md](tamper-test-results.md); [sample-forensic-report.md](sample-forensic-report.md); [setup-guide.md](setup-guide.md) | All present; adapted only because the diagram is SVG. |
+| 54 | D: README, `docs/architecture.png`, `docs/threat-model.md`, `data/README.md`, `configs/`, `src/ingest`, `src/normalize`, `src/detect_or_analyze`, `src/report`, `tests/`, `notebooks/`, `results/`, `pyproject.toml`, `.gitignore` | Adapted | repo root; mapping in [design-decisions.md](design-decisions.md) | `normalize` â†’ `custody`, `detect_or_analyze` â†’ `verify`, package under `src/b1evidence/`, `notebooks/` holds only a README. `docs/architecture.png` exists since 0.2.0 (rendered from the SVG). |
+| 55 | E: GitHub repository; architecture diagram; data dictionary; signed sample manifest; test corpus description; unit tests; tamper-test results; sample forensic report; setup guide | Done | GitHub `main`; `docs/architecture.svg`, `docs/architecture.png`; [data-dictionary.md](data-dictionary.md); `samples/demo_case.manifest.json`; [test-corpus.md](test-corpus.md); `tests/`; [tamper-test-results.md](tamper-test-results.md); [sample-forensic-report.md](sample-forensic-report.md); [setup-guide.md](setup-guide.md) | All present. |
 | 56 | E: short demo video | Not done | [screenshots/](screenshots/) | Not producible by the build. UI screenshots exist as a stand-in; recording the video is a user to-do. |
 | 57 | Definition of done: clean machine reproduces demo from README; dataset manifest identifies every source; tests pass; metrics regenerate; limitations documented; no secret committed | Done | fresh-venv run of `pip install -e ".[dev,ui]"`, `pytest`, `scripts/validate.py`; [limitations.md](limitations.md) | CFReDS not listed because none is used. |
 
@@ -119,4 +119,4 @@ These are statements, not features. They are reflected as follows:
 
 - A hash proves bytes match, not authorship, lawful acquisition or truth: [limitations.md](limitations.md) item 1 and every report's `limitations` list.
 - "Append-only" is not immutable without access controls and backups: [limitations.md](limitations.md), [threat-model.md](threat-model.md) T10.
-- Extensions (RBAC, hardware-backed keys, external timestamping, Merkle batching, blockchain anchoring): not implemented; listed in [limitations.md](limitations.md) "Possible extensions". The PDF labels them optional.
+- Extensions: RBAC (opt-in), external RFC 3161 timestamping and a Merkle root are implemented in 0.2.0 with the limits stated in [limitations.md](limitations.md). Hardware-backed keys and blockchain anchoring are not implemented; design notes are in [ROADMAP.md](ROADMAP.md). The PDF labels them optional.

@@ -1,14 +1,14 @@
-# Validation metrics (b1evidence 0.1.0, Python 3.11.9, Windows)
+# Validation metrics (b1evidence 0.2.0, Python 3.11.9, Windows)
 
 | Metric | baseline_and_tamper | held_out_second_corpus |
 |---|---|---|
 | seed | 1 | 2 |
 | files | 30 | 30 |
 | total_bytes | 59112826 | 60844482 |
-| hash_throughput_mb_s | 91.7 | 101.9 |
-| hash_time_s | 0.645 | 0.597 |
-| verification_time_s | 0.261 | 0.254 |
-| verification_mb_s | 226.6 | 239.5 |
+| hash_throughput_mb_s | 75.5 | 89.1 |
+| hash_time_s | 0.783 | 0.683 |
+| verification_time_s | 0.303 | 0.289 |
+| verification_mb_s | 195.3 | 210.5 |
 | tamper_attempts | 150 | 150 |
 | tamper_detected | 150 | 150 |
 | detection_rate_pct | 100.0 | 100.0 |

@@ -3,7 +3,7 @@
 ## Research question and lab boundary (PDF milestone 1)
 
 - **Research question:** can a small local registry (streamed SHA-256/SHA-512, a hash-chained custody table and an Ed25519-signed manifest) detect every deliberate alteration in the five tested scenarios, with no false mismatches on unchanged files, and tell a rename apart from a byte-level change?
-- **Dataset:** self-generated benign corpus, seed 1 for the baseline and seed 2 as the held-out second capture ([data/README.md](../data/README.md)). No CFReDS data in this version.
+- **Dataset (0.2.0 unchanged):** self-generated benign corpus, seed 1 for the baseline and seed 2 as the held-out second capture ([data/README.md](../data/README.md)). No CFReDS data in this version.
 - **Ground truth:** the tamper scenario applied to each file, recorded in `results/tamper_results.csv`, never inside the files.
 - **Lab boundary:** one workstation, local files only, API and UI bound to `127.0.0.1`, tamper actions only on disposable copies marked `.b1_disposable`. No real case data, no network targets.
 
@@ -33,9 +33,16 @@ Assumed trusted: the Python environment, the examiner's workstation OS at the ti
 | T8 | Information disclosure | Private key leaks via repo | `.gitignore` excludes `keys/` and `*.pem` (only `samples/demo_public_key.pem` allowed); a test scans for `PRIVATE KEY`; optional encryption with env var `B1_KEY_PASSPHRASE` | Key on disk is protected only by file permissions and the passphrase |
 | T9 | Elevation / Tampering | Clear the read-only attribute on originals | Read-only is a safeguard; verification still catches the change | The file owner can clear it. Use NTFS ACLs (`icacls`) or WORM storage for real enforcement |
 | T10 | Tampering | Replace the whole SQLite file | Manifest and report copies exist outside the DB; manifest signature still verifies | A replaced DB with a forged history is only caught if a trusted manifest copy exists |
-| T11 | Tampering | Path traversal through the API | `POST /evidence` accepts only a file name inside `inbox/`, resolved and checked | API has no authentication; keep it on 127.0.0.1 |
-| T12 | Tampering | Clock manipulation | Timestamps are recorded in UTC | System clock is trusted; no external timestamping |
+| T11 | Tampering | Path traversal through the API | `POST /evidence` accepts only a file name inside `inbox/`, resolved and checked | Without `B1_API_TOKEN` the API has no authentication; keep it on 127.0.0.1 |
+| T12 | Tampering | Clock manipulation | Timestamps are recorded in UTC; optional RFC 3161 token for a manifest | System clock is trusted unless a `.tsr` exists; the token check is limited (see T15) |
 | T13 | Tampering | Evidence altered before registration | Not detectable | Hashes prove consistency since acquisition only |
+| T14 | Tampering | Rewrite or drop individual events inside a signed range | Merkle root and leaf count are signed in the manifest; `verify` recomputes the root and `b1 merkle-proof` proves one event is in it | An attacker with the signing key can re-sign; events after the last manifest are not covered |
+| T15 | Repudiation | Backdate a manifest | Optional RFC 3161 token over the manifest digest (`.tsr`) | `verify-timestamp` checks only the granted status and the digest, not the CMS signature or TSA chain (use `openssl ts -verify`); no live TSA was used in testing |
+| T16 | Elevation | User acts beyond their role | Opt-in RBAC from `users.json` on every CLI command and API route; last admin protected | CLI actor is declared text, not authenticated; a file editor can change `users.json` |
+| T17 | Spoofing / Information disclosure | Unauthenticated or sniffed API access | `B1_API_TOKEN` bearer token, `hmac.compare_digest`, default deny (401) when enabled, token hashes only in `users.json`; non-loopback `serve --host` refuses to start without a token | Token travels in a header: use TLS in front; UI has no login |
+| T18 | Denial / Tampering | Loss or replacement of the database | `b1 backup` (SQLite online backup, SHA-256 list) and `b1 restore` (refuses a non-empty root, checks hashes and chain) | Backups exclude originals, `users.json` and private keys; a backup on the same disk shares its fate |
+| T19 | Tampering | Edit an exported report | Detached Ed25519 `.sig` (`export --sign`, `verify-report`) | Proves integrity since export only; needs the public key from a trusted channel |
+| T20 | Information disclosure | Old private key left behind after rotation | `rotate-key` moves it to `keys/retired/` (git-ignored, excluded from backups) | The retired key is still on disk until you move it offline |
 
 ## Security practices in the code
 

@@ -1,6 +1,6 @@
 # Key management
 
-B1 signs each case manifest with one Ed25519 key. Key handling is intentionally small: `b1 keygen` creates a pair, and everything else (backup, rotation, revocation) is a documented procedure, not code.
+B1 signs each case manifest with one Ed25519 key. Key handling is intentionally small: `b1 keygen` creates a pair, `b1 rotate-key` and `b1 keys` (0.2.0) handle rotation, and backup of the key file and revocation are documented procedures, not code.
 
 ## Files
 
@@ -38,6 +38,17 @@ Only signing (`b1 manifest`) needs the private key. `verify`, `export`, `list`, 
 
 ## Rotation
 
+### Rotation command (0.2.0)
+
+```powershell
+b1 rotate-key --actor alice     # needs the admin role when RBAC is on
+b1 keys                         # {"active": ..., "retired": [...], "public": [...]}
+```
+
+`rotate-key` moves the active private key to `keys/retired/<key_id>.key.pem` (it is not deleted), creates a new pair, rewrites `key_id.txt` and appends a `KEY_ROTATE` event. Every old `<key_id>.pub.pem` stays in `keys/`, so manifests signed earlier still verify through the key id they name. Signing uses only top-level `keys/*.key.pem`, so retired keys are never picked. Cases keep their old manifest until you run `b1 manifest` again. If a passphrase is set, `B1_KEY_PASSPHRASE` is used for the new key. Move `keys/retired/` to offline storage once you no longer need it.
+
+### Manual rotation (before 0.2.0, still valid)
+
 B1 keeps one private key per keys directory and refuses to create another while a `*.key.pem` exists.
 
 1. Verify every case with the old key (`b1 verify`). Archive the old public key and the signed manifests; each manifest names its `key_id`, so old manifests stay verifiable.
@@ -63,4 +74,8 @@ Treat manifests signed after the suspected compromise date as untrusted, generat
 
 ## Not provided
 
-Hardware-backed keys (HSM/TPM), multiple signers, key revocation lists and automatic rotation are listed in [limitations.md](limitations.md) as possible extensions.
+Hardware-backed keys (HSM/TPM), multiple signers, key revocation lists and scheduled automatic rotation are not implemented; see the design notes in [ROADMAP.md](ROADMAP.md) and [limitations.md](limitations.md).
+
+## Backup (0.2.0)
+
+`b1 backup` never copies private keys. Back up `<key_id>.key.pem` and `keys/retired/` yourself, as described above. `backup` copies public keys and `key_id.txt` only.

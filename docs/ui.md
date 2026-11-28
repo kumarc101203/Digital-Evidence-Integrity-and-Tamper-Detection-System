@@ -18,7 +18,7 @@ Without the wrapper, from the repository root:
 streamlit run src/b1evidence/ui/app.py --server.address 127.0.0.1
 ```
 
-Always pass `--server.address 127.0.0.1` when you call `streamlit run` directly; Streamlit's own default listens on all interfaces. The UI has no authentication, like the API.
+Always pass `--server.address 127.0.0.1` when you call `streamlit run` directly; Streamlit's own default listens on all interfaces. The UI has no login. RBAC in the UI covers only audit and backup, and the actor is typed text.
 
 ## Workspace root and actor
 
@@ -39,6 +39,7 @@ The sidebar has two fields:
 | Custody log | All custody events with chain validity and an id filter | `list_events`, `validate_chain` |
 | Tamper demo | Runs the five scenarios on a temporary disposable copy of the workspace (private keys excluded) and shows the per-scenario result | `tamper.scenarios.run_demo` |
 | Reports | Verifies, writes CSV, JSON and PDF to `<root>/reports/`, offers download buttons | `verify_case`, `export_all` |
+| Operations | Key list, the signed Merkle root of a case, **Run audit** and **Back up now**. Audit and backup follow RBAC when `users.json` exists (the sidebar shows the actor's role); the other pages are not RBAC-gated | `list_keys`, `read_envelope`, `ops.audit.audit`, `ops.backup.backup`, `rbac.require` |
 | Validation metrics | Reads `results/metrics.json` (written by `scripts/validate.py`) and shows a table and two bar charts | none (reads the file) |
 
 ## What the UI never does
@@ -49,7 +50,7 @@ The sidebar has two fields:
 
 ## Screenshots
 
-Captured from a 4-file demo case on Windows with `scripts/ui_screenshots.py` (Playwright, Chromium):
+The screenshots below were captured at version 0.1.0 and predate the Operations page; they were not refreshed for 0.2.0 because Playwright and a browser were not installed in the build environment (no `operations.png` exists). Regenerate with the steps below. Captured from a 4-file demo case on Windows with `scripts/ui_screenshots.py` (Playwright, Chromium):
 
 | | |
 |---|---|

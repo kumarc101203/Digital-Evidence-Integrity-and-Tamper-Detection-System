@@ -3,59 +3,59 @@ baseline_and_tamper,1,baseline (tamper scenarios applied),E00,s1_00_doc.txt,2048
 baseline_and_tamper,1,baseline (tamper scenarios applied),E01,s1_01_log.log,1024,2afe5c7352d737f128d3807e2155f99bc8769ee599fa9eb1c22e5f2131f498e1,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E02,s1_02_data.csv,4096,53d27e56631185025ff1760436960ae33687397a2ed3a40e88720a9e7ba9e327,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E03,s1_03_image.png,65057,d3b4903078060a71d699b9acedf9403f67c54d5ccdfaf77a4e3056ccca1736b0,MATCH,MATCH
-baseline_and_tamper,1,baseline (tamper scenarios applied),E04,s1_04_bundle.zip,231187,a279774be01d8a017d43a1656083aa8f8722cf0381c51263b10f2818e807cc79,MATCH,MATCH
+baseline_and_tamper,1,baseline (tamper scenarios applied),E04,s1_04_bundle.zip,231187,5674027bb929dbd4beffc5d3fcf1288a7fca8ba9ae534ddc4fc631545581fa79,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E05,s1_05_blob.bin,1048576,cd1f85d97fa69ffc84e5ebba92e11bc87051748c6908216de5f9d47eb7790dbc,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E06,s1_06_doc.txt,1048577,4810392117ed82b65ae737fe6f8b3b4f04f23ba4bd2dcfff6e30d1e646a483e7,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E07,s1_07_log.log,500000,22573c0abe5de541d2b7a61516f0c69ccf870859016d39299059ed2e25d72fbd,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E08,s1_08_data.csv,16000000,8715bc27fbd04f8833a8fa7cab85faba78d69e1aaafcb86e9d0504c45d85d656,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E09,s1_09_image.png,120,dbe877e74525c80bab7939c4790db8e5d31967cb6259f2fa354cc118fb20e98b,MATCH,MATCH
-baseline_and_tamper,1,baseline (tamper scenarios applied),E10,s1_10_bundle.zip,1508,1f36f5a4b95d65a40a1af7e500ab4bd95fc4f20bd6e5190dde4fac11245af874,MATCH,MATCH
+baseline_and_tamper,1,baseline (tamper scenarios applied),E10,s1_10_bundle.zip,1508,6c27e5d9cd865564ac43d98bd6eb877ca735d39c76001def6def32dfcaefa981,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E11,s1_11_blob.bin,4096,4f39f80090a68419015136f6e85d119471c41e62bdc1f8aa8c113b78593fd706,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E12,s1_12_doc.txt,65536,cd35b80e3c45b66b5ac0d7ccbcd678e13f47bd5dac0ea892866a65213d311031,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E13,s1_13_log.log,300000,fdb20dcf8f51d9990683133112b5f857903b83378feed65c7fa1c352ea4d42a5,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E14,s1_14_data.csv,500000,8828d52226914f3a3eef05976694286f1263d4d57e9f6df26b1575be22a9785e,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E15,s1_15_image.png,270448,c1708e83fa89133d5d0978423b59617967c768497f63c8f8f7195330df1eea92,MATCH,MATCH
-baseline_and_tamper,1,baseline (tamper scenarios applied),E16,s1_16_bundle.zip,231175,f610f35770478683a7c537fab1e3a5ec1096643bf4c1eb0a8ec8de470b4d9250,MATCH,MATCH
+baseline_and_tamper,1,baseline (tamper scenarios applied),E16,s1_16_bundle.zip,231175,0b286573b11763bea99a10619cf73f22d56408d33b03647b81fd96994230d194,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E17,s1_17_blob.bin,16000000,993aff1bf8db0d2ae14e0d6ac30305e61bccfa896d7e4561cd8bc90a970386ca,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E18,s1_18_doc.txt,7,d2c98b4589ff2fe49f4b7f7c4a3f008c97ec8e52d7f714a093efcc959710cc27,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E19,s1_19_log.log,1024,2309e202faa9db34ec6a9a1f86f677b6997ce2a1fe74e2ba26c6f6adad5a7fed,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E20,s1_20_data.csv,4096,6c341c9e7c507ccc6423a26b6cdfed96f71a0bad2a00fac7be28428890feb5e7,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E21,s1_21_image.png,270448,03f133bd898910f0d6d4350c36aaf62bb484da3f2f158eb948045a722b4ff5ba,MATCH,MATCH
-baseline_and_tamper,1,baseline (tamper scenarios applied),E22,s1_22_bundle.zip,231250,a531cdb536963d26846d8a7f192b6b242d974a4c6f47a9a1ea44d5523d257e58,MATCH,MATCH
+baseline_and_tamper,1,baseline (tamper scenarios applied),E22,s1_22_bundle.zip,231250,d9dcc89907c419d864daf48c83a9a42c5ef5615d5551f5126769e21524fb59f7,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E23,s1_23_blob.bin,1048576,33ecae1533079b6dd23685cdabef8a4049608c9ec5fb4a50e97b64d65bda8698,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E24,s1_24_doc.txt,1048577,9185ed757ad49ac4eadb50fc367677ce3e8084b4f9a1e658aa4374a201689456,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E25,s1_25_log.log,4000000,3220fcebae5252bc5e6e5dbd1e027eb4c99b1755c6a1db24b5c374c1aaffaa29,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E26,s1_26_data.csv,16000000,34a21582332d66a0358a97d9f00c32e78d1c182d980f5f044a438ed035c97741,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E27,s1_27_image.png,120,8d2d11c0625a8678e343656913e1dc156d294d0b5f873b478eda13670a95ab54,MATCH,MATCH
-baseline_and_tamper,1,baseline (tamper scenarios applied),E28,s1_28_bundle.zip,231184,612a16b45bfc0912a058ca549b5e99a753320be4dd914c26fadc32388f731ddf,MATCH,MATCH
+baseline_and_tamper,1,baseline (tamper scenarios applied),E28,s1_28_bundle.zip,231184,f852a0953ba61da6b569e133c70658ac3dfa65e2871741ec5d826ca2b4543770,MATCH,MATCH
 baseline_and_tamper,1,baseline (tamper scenarios applied),E29,s1_29_blob.bin,4096,5b48dde783a03261c41d53928af22323dcf70111625fe44b05e9b91887a44fd9,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E00,s2_00_doc.txt,2048,00eeaea8356c4b569144bdaf94e81a428ba03f6f155b1de99740822c483c7c4e,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E01,s2_01_log.log,1024,99bc5f24314a4c732c8d9f44392145319cfba82c6e0aa20365889ba5f24c700b,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E02,s2_02_data.csv,4096,fca6ebd1dbd703681b06aed95eb5844e629d6799bd07ee1e08051cfe1fe84eb3,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E03,s2_03_image.png,65057,09f25d1bbea87121ff4ac2dbea7144d72861268eb31d58f237debcb3f201dddf,MATCH,MATCH
-held_out_second_corpus,2,held-out (not used for tuning),E04,s2_04_bundle.zip,231173,f414837e8864e2f8cd7e4d7e36d5c542783d8e5b81ad029bd356e4c576a73030,MATCH,MATCH
+held_out_second_corpus,2,held-out (not used for tuning),E04,s2_04_bundle.zip,231173,a9aea149fb4e50a12dd7911f36c80fdd008c8e584b1e8896d74e42defd821f12,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E05,s2_05_blob.bin,1048576,1ed8038c69ee6d38838301f37175fddb20962ee35f3cdadd707b0b1f03bd66fb,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E06,s2_06_doc.txt,1048577,5be54486a7dc0faee9be52e3d67766707909eefde443107043b1efa1975c380d,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E07,s2_07_log.log,500000,b92aae4f3b6dc6d3d98c9c9fc1c8e9cd38843957973a098a57f97a81c427c4e1,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E08,s2_08_data.csv,16000000,78dec81574762a283ddb756e01e8546af26d6f1e359e35406b370aeb76ac9c16,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E09,s2_09_image.png,120,24bbf602723138828f28b3e0e3bbd2f23fcb8aa85f5628354a9e764120e93bb6,MATCH,MATCH
-held_out_second_corpus,2,held-out (not used for tuning),E10,s2_10_bundle.zip,1514,5a23517e8d510d0e77654c81deac3618caea9e45236ad0fc1bbc727a0196dc01,MATCH,MATCH
+held_out_second_corpus,2,held-out (not used for tuning),E10,s2_10_bundle.zip,1514,d401a53a3799035098f88ad6c02f6c1eaf362fc7f079529992e615a0928679ea,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E11,s2_11_blob.bin,4096,b6fda24043db59550f51bebe36306e2503532a770c9c488420344af22469f7b8,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E12,s2_12_doc.txt,65536,1d7cbe929ea3320d80fa53d309bddbf062a39749a64c9934d0963873a78640b3,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E13,s2_13_log.log,300000,4504aa324981c417fba79539a840429acbe6ce472a996c610b2d66934a96a40e,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E14,s2_14_data.csv,2500000,70768d4e9a3050b8ea4f15605829e917b0a3b09edae6627e4dff6d48198633af,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E15,s2_15_image.png,270448,69069235241bc0d5eb4929baa9856f6834b7573268039144863ba49d61207378,MATCH,MATCH
-held_out_second_corpus,2,held-out (not used for tuning),E16,s2_16_bundle.zip,231209,42aabd16f235f9b6b5ec928c4f03c5c8c780e624ec52fb489757f42bf58c2cdc,MATCH,MATCH
+held_out_second_corpus,2,held-out (not used for tuning),E16,s2_16_bundle.zip,231209,609585801d22f3ec46f3ac5c9e0aa0ae7be135049dc478c77f81f0511d1860eb,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E17,s2_17_blob.bin,16000000,e02cd2beb31f3e065d5272c50528f7e763ef20bd9fd349af45d8876d66f064b9,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E18,s2_18_doc.txt,7,5f4ccfb6166d4c81e1270f0d98535de951f0339a073cd9262bf6d44bbfba7095,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E19,s2_19_log.log,1024,87b8370a7afb87f40e95ba94d9de5140c4ca3a40506f0963925e96b85452a753,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E20,s2_20_data.csv,4096,935881c024b11c482145001b152a3e0ffb46183b1324fe5db996ff625af7a77d,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E21,s2_21_image.png,2122,be15cdb91aa818b806634048d6604c426f428cfb156e59eb80056d305e65f3b0,MATCH,MATCH
-held_out_second_corpus,2,held-out (not used for tuning),E22,s2_22_bundle.zip,231146,da11831fe6381a252906608274f587ac0f9091496e963434b7f905bf7adf858b,MATCH,MATCH
+held_out_second_corpus,2,held-out (not used for tuning),E22,s2_22_bundle.zip,231146,77b7a88d667598c86c276140853e5e51890da2b4802b8974b671f0e1a183caa3,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E23,s2_23_blob.bin,1048576,30a63719cfe543e2fc5e57d37fcb8aa71ea4c67e8a751dd9223642cdaf0fc9c8,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E24,s2_24_doc.txt,1048577,411ec1fd5740a493b99e41e4e059b993b3f000ef2b637f0f4630f60793ec941d,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E25,s2_25_log.log,4000000,52acc71e7b7a9b7ebe61aa35f88f94719a41b96151806b3689dc443acfd3870c,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E26,s2_26_data.csv,16000000,a19932a745dd89734a2125173d82a89f6a214689b3dd0feaaa2c1dcb9ddc802b,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E27,s2_27_image.png,120,99b79134614b2add5bd3741d5219367db822f4f1eb508e479d6f0c47a26ad44b,MATCH,MATCH
-held_out_second_corpus,2,held-out (not used for tuning),E28,s2_28_bundle.zip,231244,a719bd3941910e6e8447dbfc495764fcf8ac404f6feb6def6cdb7d74a072683a,MATCH,MATCH
+held_out_second_corpus,2,held-out (not used for tuning),E28,s2_28_bundle.zip,231244,8fe0761f1a3ef83e5a6596086d8449bef7f9a81c70b173e125e0de7e2dc5fb2e,MATCH,MATCH
 held_out_second_corpus,2,held-out (not used for tuning),E29,s2_29_blob.bin,4096,1f9634535dcfc58c79cce7416097347acfa02194c21ebb10b68fc865365b82a7,MATCH,MATCH

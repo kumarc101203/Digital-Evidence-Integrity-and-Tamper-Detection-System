@@ -1,6 +1,6 @@
 # Tamper test results
 
-Source data: `results/tamper_results.csv` (300 rows, columns `run, seed, evidence_id, scenario, action, expected_detail, status, detail, detected_as_expected`), written by `python scripts/validate.py`. Environment: b1evidence 0.1.0, Python 3.11.9, Windows.
+Source data: `results/tamper_results.csv` (300 rows, columns `run, seed, evidence_id, scenario, action, expected_detail, status, detail, detected_as_expected`), written by `python scripts/validate.py`. Environment: b1evidence 0.2.0, Python 3.11.9, Windows.
 
 ## Method
 

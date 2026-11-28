@@ -1,6 +1,6 @@
 # Roadmap: what is left and what to upgrade
 
-Source of the open items: [CHECKLIST.md](CHECKLIST.md). Nothing below is implemented unless stated.
+Status at version 0.2.0. Source of the open items: [CHECKLIST.md](CHECKLIST.md). "Implemented" means code and tests exist and the item is listed in [CHANGELOG.md](../CHANGELOG.md).
 
 ## 1. Remaining items
 
@@ -8,62 +8,63 @@ Source of the open items: [CHECKLIST.md](CHECKLIST.md). Nothing below is impleme
 
 | Item | Why it is open | Steps |
 |---|---|---|
-| NIST CFReDS data set (checklist items in sections 2, 3, 12) | Choosing a set and reading its terms is a human decision | Pick the smallest suitable set on the NIST CFReDS site, read its description and terms, download it outside the repository, fill section 2 of `data/README.md` (URL, release, date, licence, size, SHA-256, schema, labels, time zone, limits), then `b1 register` it with `--source`. Do not commit the data |
-| GitHub release | Needs the owner's account | `git tag v0.1.0`, `git push origin v0.1.0`, create the release on GitHub, attach nothing secret |
-| Short demo video | Needs a screen recording | Record: `b1 init`, `keygen`, `register`, `manifest`, `verify`, `tamper-demo`, `export`, or the UI pages. 2-3 minutes. Link it from the README |
+| NIST CFReDS data set (checklist sections 2, 3, 12) | The site answered, but no readable dataset terms were found, so nothing was downloaded ([data/README.md](../data/README.md) section 2 has the details and a small candidate) | Pick a set, read its terms, download outside the repository, fill section 2 of `data/README.md`, `b1 register` it with `--source`. Do not commit the data |
+| GitHub release v0.2.0 | Needs the owner's account; publishing is a separate step from the build | Tag `v0.2.0`, push, create the release with [RELEASE_NOTES_v0.2.0.md](RELEASE_NOTES_v0.2.0.md), attach nothing secret |
+| Short demo video | Needs a screen recording | Record `b1 init`, `keygen`, `register`, `manifest`, `verify`, `tamper-demo`, `export`, or the UI pages. 2-3 minutes; link from the README. Design note below |
+| Docker image build | Docker was not installed here | `docker build -t b1evidence:0.2.0 .` and report any error ([docker.md](docker.md)) |
+| CI first run | The workflow needs a push to GitHub | Push and check the Actions tab |
+| UI screenshots for 0.2.0 | No browser or Playwright in the build environment | Follow [ui.md](ui.md) to regenerate and add `operations.png` |
+| Linux/macOS run of the README | Commands were only executed on Windows | 30 minutes |
+| Re-generate `samples/demo_report.*` | The demo private key is not in the repository, so the committed sample cannot be re-signed | Sign a new demo case and replace the sample manifest |
 
-### Engineering gaps
+## 2. Implemented in 0.2.0 (from the earlier upgrade list)
 
-| Item | Effort | Note |
-|---|---|---|
-| `docs/architecture.png` | 10 min | Export `docs/architecture.svg` to PNG with any browser or Inkscape and commit it. The environment used for the check had no renderer |
-| Linux/macOS run of the README | 30 min | Commands are written for both but were only executed on Windows |
-| Re-generate `samples/demo_report.*` | 5 min | Reports now include the case-level `SIGN_MANIFEST` event; the committed sample predates that change. Needs the demo private key, which is not in the repository, so a new demo case would have to be signed and the sample manifest replaced |
+| Item | Version |
+|---|---|
+| CI on GitHub Actions | 0.2.0 (workflow written; first run pending) |
+| API authentication (bearer token) | 0.2.0 |
+| Ledger backup and restore command | 0.2.0 |
+| Pre-commit with secrets scan and `*.key.pem` block | 0.2.0 |
+| Verify without appending events (`--no-record`) | 0.2.0 |
+| Architecture PNG | 0.2.0 |
+| Docker image definition | 0.2.0 (written, not built) |
+| Signed reports (detached `.sig`) | 0.2.0 |
+| Key rotation command | 0.2.0 (revocation lists not done) |
+| Role-based authorization | 0.2.0 (opt-in; CLI actor is declared text) |
+| External RFC 3161 timestamping | 0.2.0 (request and token check; no CMS or TSA-chain validation; mock-tested) |
+| Merkle tree over events | 0.2.0 (signed root and inclusion proofs; not evidence batching) |
+| Large-file hashing helper (`b1 hash`) | 0.2.0 |
+| Scheduled audit helper | 0.2.0 |
 
-## 2. Upgrade ideas, prioritised
+## 3. Not implemented, with reasons and design notes
 
-Effort: S under half a day, M 1-3 days, L a week or more. Benefit is for a forensic-lab or course-project use.
+| Item | Reason it was dropped from 0.2.0 |
+|---|---|
+| Multi-user audit with per-user signing keys | Needs key distribution and a trust model per user; RBAC plus tokens covers the common case first |
+| PyPI or wheel publishing | Needs an account and a decision about the package name; `pip install -e .` works today |
+| Standalone third-party verifier script | Large enough for its own release; `b1 verify` with `--no-record` and the public key covers it for now |
+| Directory and bulk ingest with resumable runs | Not requested for this release |
+| Blockchain anchoring | Adds an external dependency and a privacy review; see note |
+| Hardware-backed keys | Needs hardware that was not available to test; see note |
+| E01/EWF and raw disk image support | Needs a container parser library and test images; see note |
+| Server database | Changes the deployment model; see note |
 
-### High value, low effort
+### Design notes
 
-| # | Upgrade | Effort | Benefit |
-|---|---|---|---|
-| 1 | CI on GitHub Actions: `pip install -e ".[dev,ui]"`, `pytest`, `python scripts/validate.py` on push | S | Catches regressions; shows the "tests pass" definition of done automatically |
-| 2 | API authentication (shared token header checked in `api/app.py`) | S | The API has none today and must stay on localhost; a token allows safe use behind a reverse proxy |
-| 3 | Ledger backup command (`b1 backup`, SQLite online backup plus copy of manifests) | S | Limitations item 2 says backups are the real protection; today it is a manual step |
-| 4 | Pre-commit with a secrets scan (for example `gitleaks`) and a `*.key.pem` block | S | Backs up the existing `.gitignore` and test |
-| 5 | Verify option that does not append `VERIFY` events (`--no-record`; the library already has `record=False`) | S | Lets third parties check a copied package without altering its ledger copy |
-| 6 | Architecture PNG | S | Closes the literal PDF item |
+**Blockchain anchoring.** Publish only the signed `chain_head` (or `merkle_root`) and `merkle_leaf_count`, never evidence data. A small `anchor` command would send the 32-byte digest to an OpenTimestamps calendar or an Ethereum transaction and store the receipt next to the manifest like the `.tsr`. Verification checks the receipt against the manifest digest. Risks: fees, privacy review of what the digest reveals, and dependence on an external network. Do it only after RFC 3161 has been exercised on a real TSA.
 
-### Medium
+**Hardware-backed keys.** Replace `load_private` with a signer interface (`sign(bytes) -> signature`) and add a PKCS#11 or TPM implementation. Ed25519 support differs between tokens, so check the device first (many support ECDSA P-256 only), which may need a second algorithm in the envelope. Private keys never leave the device, so `rotate-key` becomes a provisioning step. Needs a physical test device.
 
-| # | Upgrade | Effort | Benefit |
-|---|---|---|---|
-| 7 | Docker image (python slim, non-root, volume for `workspace/`) | S-M | One-command setup on any machine |
-| 8 | Signed reports: sign the exported JSON report with the same key and ship a detached `.sig` | S-M | Report itself becomes tamper-evident, not only the manifest |
-| 9 | Multi-user audit: named users with per-user keys, each custody event signed by its actor | M | `actor` is self-declared text today; this makes it attributable |
-| 10 | Packaging to PyPI or a wheel on GitHub Releases | M | Installable without cloning |
-| 11 | Standalone verifier script for third parties (public key plus manifest plus files, no database) | M | Court or client can verify without installing the whole system |
-| 12 | Key rotation and revocation commands | M | Today documentation only; PDF only asks for documentation |
-| 13 | Role-based authorization (examiner, reviewer, admin) on CLI and API | M | PDF extension; pairs with 2 and 9 |
-| 14 | Directory and bulk ingest with progress and resumable runs | M | Needed for case folders with thousands of files |
+**E01/EWF.** Add an optional extra with `libewf` bindings. Register the container file as evidence as today, then read the stored acquisition hash from the container metadata and compare it with the recomputed hash. Verifying per-segment hashes needs sample images with known hashes. Keep it a separate command (`b1 hash --format ewf`) so the core stays dependency-free.
 
-### Larger, PDF extensions and forensic formats
+**Server database.** Move the ledger to PostgreSQL with a write-only role for the application (insert only on `custody_event`, no update or delete grants), a separate admin role, and append-only enforced by grants instead of SQLite triggers. The hash chain and signed manifests stay unchanged, so verification code mostly keeps working. Requires connection handling, migrations and a deployment story.
 
-| # | Upgrade | Effort | Benefit |
-|---|---|---|---|
-| 15 | External RFC 3161 timestamping of the chain head | M | Removes reliance on the local clock (limitations item 6) and proves the manifest existed at a time |
-| 16 | Merkle-tree batching of events or evidence | M-L | Compact inclusion proofs for large cases; manifest signs one root |
-| 17 | Hardware-backed key storage (TPM, YubiKey/PKCS#11, HSM) | L | Private key cannot be copied off the machine |
-| 18 | E01/EWF and raw disk image support (read the container hash, verify segments) | L | Real forensic images instead of single files; needs a library such as `libewf` bindings |
-| 19 | Optional anchoring of the chain head on a public ledger (separate extension) | L | Independent proof of existence; adds an external dependency and privacy review |
-| 20 | Move from SQLite to a server database with write-only roles for the ledger | L | Real separation between writers and administrators |
+**PyPI publishing.** Choose the name, build with `python -m build`, upload to TestPyPI first with a scoped token held only in CI secrets, then add a release workflow triggered by tags. Verify the wheel installs in a clean venv and that `b1 --version` matches the tag.
 
-### Suggested order
+**Demo video.** Script: 2-3 minutes. Show `init`, `keygen`, two `register` calls, `manifest`, `verify` (MATCH), edit one byte of an original (clear read-only first), `verify` (MISMATCH, exit 1), `merkle-proof`, `audit`. Record at 1080p with a terminal font of at least 18 pt, no real keys on screen, and upload as unlisted or attach it to the release.
 
-1, 6, 5, 3, 2, 4, then 11 and 15. Items 1 to 6 together take about one day and close the one literal PDF gap plus the most common operational risks.
+## 4. Decisions for the user
 
-## 3. Decisions for the user
-
-- Whether to chase the CFReDS items now or leave them as a documented gap. They are the only substantive PDF requirement still open.
-- Whether the "second capture" should become a real second acquisition (for example a CFReDS image) instead of a second generated corpus.
+- Whether to chase the CFReDS items now or keep them as a documented gap. They are the only substantive PDF requirement still open.
+- Whether the "second capture" should become a real second acquisition instead of a second generated corpus.
+- Whether to keep opt-in RBAC or make it the default in a later version (a breaking change).

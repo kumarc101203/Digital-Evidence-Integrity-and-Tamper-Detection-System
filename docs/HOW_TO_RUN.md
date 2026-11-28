@@ -40,10 +40,10 @@ The prompt shows `(.venv)` when the environment is active.
 Same on every platform:
 
 ```
-pip install -e ".[dev]"
+pip install -e ".[dev,ui]"
 ```
 
-This installs the package in editable mode and registers the `b1` command. `python -m b1evidence` works as well. Check with `b1 --version`, which prints `b1evidence 0.1.0`.
+This installs the package in editable mode and registers the `b1` command. `python -m b1evidence` works as well. Check with `b1 --version`, which prints `b1evidence 0.2.0`.
 
 ## 4. Run the tests
 
@@ -51,7 +51,7 @@ This installs the package in editable mode and registers the `b1` command. `pyth
 pytest
 ```
 
-Expected: `33 passed, 1 skipped` in about 5 seconds (`35 passed` if you installed `.[dev,ui]`; the skipped file is the UI smoke test).
+Expected: `76 passed` in about 15 seconds with `.[dev,ui]` (`73 passed, 1 skipped` with `.[dev]` only; the skipped file is the UI smoke test).
 
 ## 5. Generate a demo corpus
 
@@ -184,7 +184,7 @@ Open a second terminal in the repository, activate the venv, and run:
 b1 serve --port 5000
 ```
 
-It listens on `http://127.0.0.1:5000` only and has no authentication. Put a file in the inbox first (the API registers files only from `workspace/inbox/`):
+It listens on `http://127.0.0.1:5000` by default and has no authentication unless you set `B1_API_TOKEN` (then add `-H "Authorization: Bearer <token>"`, see [api-reference.md](api-reference.md)). Put a file in the inbox first (the API registers files only from `workspace/inbox/`):
 
 ```powershell
 Copy-Item corpus\s1_02_data.csv workspace\inbox\
@@ -263,3 +263,24 @@ chmod -R u+w workspace && rm -rf workspace corpus
 | Visual UI | `pip install -e ".[ui]"` then `b1 ui` |
 
 Full option list: [usage-cli.md](usage-cli.md). Problems: [troubleshooting.md](troubleshooting.md).
+
+## New in 0.2.0: integrity, access and operations
+
+After a case is signed (section above), these commands work on the same workspace:
+
+```powershell
+b1 export --case DEMO --actor alice --format json --sign
+b1 verify-report --file workspace\reports\DEMO_report.json      # report signature: VALID (ok)
+b1 merkle-proof --event-id 1 --case DEMO                          # prints root, proof and "verified": true
+b1 hash corpus\s1_00_doc.txt --expect-sha256 <hex>                # exit 1 on MISMATCH
+b1 audit --all --actor alice                                      # PASS or FAIL, writes reports\audit_<utc>.json
+b1 backup --dest D:\b1-backup                                     # database, manifests, public keys; no private keys, no originals
+b1 rotate-key --actor alice                                       # old key moves to keys\retired, old manifests still verify
+b1 keys
+```
+
+RBAC lab: `b1 user add --name root --role admin`, then `$env:B1_ACTOR = "root"`, add a `reviewer`, and see `b1 register` refused for that user (exit 2). Remove `workspace\users.json` to switch RBAC off again.
+
+API with a token: `$env:B1_API_TOKEN = "<random>"; b1 serve`, then `Invoke-RestMethod http://127.0.0.1:5000/whoami -Headers @{Authorization = "Bearer <random>"}`.
+
+Optional RFC 3161 timestamp: `b1 manifest --case DEMO --actor alice --timestamp-url <TSA URL>`, then `b1 verify-timestamp --case DEMO`. This needs a reachable TSA; none was contacted while writing this guide, the code is tested against a mock TSA.

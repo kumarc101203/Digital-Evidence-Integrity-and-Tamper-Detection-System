@@ -12,6 +12,7 @@ Start with [HOW_TO_RUN.md](HOW_TO_RUN.md) to run the project, then read the rest
 | [api-reference.md](api-reference.md) | Every HTTP endpoint with examples |
 | [troubleshooting.md](troubleshooting.md) | Windows, Linux/macOS and B1 error fixes, FAQ |
 | [key-management.md](key-management.md) | Key files, passphrase, backup, rotation, compromise |
+| [docker.md](docker.md) | Dockerfile and compose: build, run, volume, API token (image not built here) |
 | [ui.md](ui.md) | Optional Streamlit UI: install, launch, pages, screenshots |
 | [USE_CASES.md](USE_CASES.md) | Practical workflows: lab intake, incident response, scheduled audit, handoff, court package, API, research |
 
@@ -46,6 +47,8 @@ Start with [HOW_TO_RUN.md](HOW_TO_RUN.md) to run the project, then read the rest
 |---|---|
 | [../README.md](../README.md) | Overview, features, quickstart, layout |
 | [../CHANGELOG.md](../CHANGELOG.md) | Release history |
+| [RELEASE_NOTES_v0.2.0.md](RELEASE_NOTES_v0.2.0.md) | Release notes for 0.2.0 |
+| [../SECURITY.md](../SECURITY.md) | Reporting a vulnerability |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | How to contribute |
 | [../LICENSE](../LICENSE) | MIT licence |
 | [../notebooks/README.md](../notebooks/README.md) | Notes on why no notebooks are used |

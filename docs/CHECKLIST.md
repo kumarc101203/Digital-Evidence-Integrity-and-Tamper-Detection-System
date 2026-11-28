@@ -4,20 +4,13 @@ Independent re-check of the repository against the two PDF pages (handbook pages
 
 ## Verdict
 
-**Not everything is done.** 133 of 146 items are ticked (13 unticked). All code, test, documentation and metric requirements of the PDF are met. Of the 13 unticked items, 8 are required by the PDF and 5 are optional extensions the PDF lists as "possible".
+**Not everything is done.** Counts from `(Select-String -Path docs/CHECKLIST.md -Pattern '^- \[x\]').Count` and the same with `^- \[ \]`: **147 items ticked, 14 unticked, 161 in total** (version 0.2.0).
 
-The 8 required items still open:
+Open items needed by the PDF (all need the user): the NIST CFReDS data set and its record, the smallest-subset download, reading the CFReDS terms, M1 access terms, the M4 GitHub release and the short demo video. All code, test, documentation and metric requirements of the PDF are met.
 
-1. NIST CFReDS data set added (needs the user to choose and download one).
-2. A1 record for that data set (fields are TODO in `data/README.md`).
-3. A2 smallest-subset download.
-4. Read the CFReDS description and terms.
-5. M1 access terms for the chosen data set.
-6. M4 GitHub release (no tag or release exists).
-7. Short demo video.
-8. Literal `docs/architecture.png` (the SVG exists; a PNG copy is a five-minute task).
+Open optional items: hardware-backed keys and blockchain anchoring (design notes in [ROADMAP.md](ROADMAP.md)), plus 0.2.0 items that were written but not run here: live RFC 3161 TSA, Docker build, GitHub Actions run, Task Scheduler import and refreshed UI screenshots.
 
-Items 1-5 are one piece of work: pick a CFReDS set, read its terms, download the smallest subset, fill `data/README.md`. Items 6 and 7 need the user's account and screen recorder. The 5 optional extensions (RBAC, hardware-backed keys, external timestamping, Merkle batching, anchoring) are listed in [ROADMAP.md](ROADMAP.md).
+CFReDS items are one piece of work: pick a set, read its terms, download the smallest subset, fill `data/README.md`. The site answered during the build but no readable dataset terms were found, so nothing was taken. The release and demo video need the user's account and screen recorder.
 
 ## How this was verified
 
@@ -25,13 +18,15 @@ Fresh virtual environment (Python 3.11.9, Windows), `pip install -e ".[dev,ui]"`
 
 | Check | Result |
 |---|---|
-| `pytest -q` | 35 passed (re-run after the changes in this revision) |
-| `python scripts/validate.py` | `RESULT: PASS`; 150/150 tamper attempts detected and 0/60 false mismatches per corpus, two corpora |
+| `pytest -q` | 76 passed (0.2.0; fresh run in this revision) |
+| `python scripts/validate.py` | `RESULT: PASS`; 150/150 tamper attempts detected and 0/60 false mismatches per corpus, two corpora (0.2.0 run) |
+| `python scripts/check_docs.py` | `docs OK` |
+| 0.2.0 CLI walk on a temporary root: `hash --expect-sha256`, `keys`, `rotate-key`, `verify`, `user add`, reviewer refused for `register`, `audit`, `backup`, `restore` refusal | All as expected; see section 17 |
 | CLI walk-through on a clean workspace: `init`, `keygen`, `register` x2, `list`, `manifest`, `verify`, `chain-check`, `export --format all`, `tamper-demo`, `copy` | All as expected; exit codes 0 |
 | Manual tamper of a real original (append bytes; rename) | `MISMATCH/MODIFIED` and `NOT FOUND/RENAMED`, exit 1, file left as found (not repaired), chain still valid |
 | SQL `UPDATE` and `DELETE` on `custody_event` | Both aborted by triggers |
 | Flask API on a live port: `POST /evidence`, `GET /evidence`, `/verify`, `/export`, `/chain` | All answered correctly |
-| Streamlit UI via `b1 ui` | Server started, `/_stcore/health` returned `ok`, page served; UI logic covered by `tests/test_ui.py`. Pages were not clicked through by hand in this check |
+| Streamlit UI via `b1 ui` (checked at 0.1.0; 0.2.0 covered by `tests/test_ui.py` only) | Server started, `/_stcore/health` returned `ok`, page served; UI logic covered by `tests/test_ui.py`. Pages were not clicked through by hand in this check |
 | Generated PDF report text read back | Evidence ids, hashes, times, result, custody chain, tool version, limitations present |
 | `samples/demo_case.manifest.json` against `samples/demo_public_key.pem` | Signature valid |
 | `git ls-files` for keys, databases, workspace data | Only `samples/demo_public_key.pem` (public) |
@@ -49,7 +44,7 @@ Two defects against the PDF were found and fixed in this revision (see the items
 - [x] cryptography, Ed25519 (`manifest/keys.py`, `signing.py`)
 - [x] SQLite (`custody/db.py`)
 - [x] FastAPI or Flask: Flask (adapted, PDF allows either)
-- [x] pytest (35 tests)
+- [x] pytest (76 tests at 0.2.0)
 - [x] Optional Streamlit: `b1 ui`, extra `.[ui]`, health check passed
 - [x] Prerequisites (Python, file I/O, SHA-256, SQL, CLI) are all that [HOW_TO_RUN.md](HOW_TO_RUN.md) assumes
 
@@ -123,7 +118,7 @@ Two defects against the PDF were found and fixed in this revision (see the items
 - [x] Manifest signed (`signature_b64`, `algorithm`, `key_id` in the envelope; altered manifest rejected)
 - [x] Public key stored separately (`keys/<key_id>.pub.pem`)
 - [x] Key identifier stored separately (`keys/key_id.txt`; also recorded in each manifest)
-- [x] Key backup and rotation documented ([key-management.md](key-management.md); documentation only, as the PDF asks)
+- [x] Key backup and rotation documented ([key-management.md](key-management.md)); rotation also has a command since 0.2.0 (`b1 rotate-key`)
 - [x] No private key in source (generated at runtime; git-ignored; test; `git ls-files` shows only the demo public key)
 
 ## 9. B6: verification workflows
@@ -169,15 +164,15 @@ Note: the CSV has no custody events, tool version or limitations. The PDF says "
 - [x] M1 research question, threat model, dataset source/release, ground truth and lab boundary written ([threat-model.md](threat-model.md), `data/README.md`)
 - [ ] M1 access terms of the selected dataset. **Not done:** no CFReDS set, so no terms were reviewed. Needs the user.
 - [x] M2 environment set up, one small sample ingested, provenance preserved, first end-to-end run (clean-venv walk-through)
-- [x] M3 core functions, analyst output (CLI, UI, reports), tests for normal and negative cases (35 tests)
+- [x] M3 core functions, analyst output (CLI, UI, reports), tests for normal and negative cases (76 tests at 0.2.0)
 - [x] M4 held-out experiment run, metrics measured, reproducible demo and report
 - [ ] M4 GitHub release. **Not done:** `git ls-remote --tags origin` returns no tags and no release exists. Needs the user.
 
 ## 13. C. Validation and experiment design
 
 - [x] 20-50 files of varied sizes (30 per corpus, 7 B to 16 MB)
-- [x] Hash throughput in MB/s (71.4 and 83.1 on the last run)
-- [x] Verification time (0.26 s and 0.27 s)
+- [x] Hash throughput in MB/s (75.5 and 89.1 on the 0.2.0 run)
+- [x] Verification time (0.30 s and 0.29 s on the 0.2.0 run)
 - [x] Mismatch detection rate (100.0 %)
 - [x] False mismatch rate on unchanged files (0.0 % over 60 checks per corpus)
 - [x] Manifest signature verification (valid passes, altered rejected)
@@ -191,7 +186,7 @@ Note: the CSV has no custody events, tool version or limitations. The PDF says "
 ## 14. D. Repository structure
 
 - [x] `README.md`
-- [ ] `docs/architecture.png`. **Not done:** the diagram is `docs/architecture.svg`. Convert and commit a PNG if the literal file name matters.
+- [x] `docs/architecture.png` (2000x800, rendered from `docs/architecture.svg` by `scripts/make_architecture_png.py` in 0.2.0)
 - [x] `docs/threat-model.md`
 - [x] `data/README.md`
 - [x] `configs/` (`b1.toml`)
@@ -228,12 +223,30 @@ Note: the CSV has no custody events, tool version or limitations. The PDF says "
 
 - [x] "A hash does not prove authorship, lawful acquisition or truthfulness" stated ([limitations.md](limitations.md) item 1, every report)
 - [x] "Append-only is not immutable without access controls, backups and audit protections" stated (limitations item 2, threat model)
-- [ ] Extension: role-based authorization. **Not done:** `actor` is self-declared text. Optional in the PDF.
-- [ ] Extension: hardware-backed key storage. **Not done:** keys are PEM files. Optional.
-- [ ] Extension: external timestamping. **Not done:** local clock only. Optional.
-- [ ] Extension: Merkle-tree batching. **Not done:** one linear chain. Optional.
-- [ ] Extension: blockchain anchoring. **Not done.** Optional, "separate extension".
+- [x] Extension: role-based authorization (0.2.0, opt-in `users.json`; CLI actor is still declared text, API tokens bind identity)
+- [ ] Extension: hardware-backed key storage. **Not done:** keys are PEM files. Optional; design note in [ROADMAP.md](ROADMAP.md).
+- [x] Extension: external timestamping (0.2.0, RFC 3161 request and token check, mock-tested; no live TSA contacted, CMS and TSA chain not validated)
+- [x] Extension: Merkle tree (0.2.0, signed root and inclusion proofs over custody events; the linear chain stays)
+- [ ] Extension: blockchain anchoring. **Not done.** Optional, "separate extension"; design note in [ROADMAP.md](ROADMAP.md).
+
+## 17. Extensions added in 0.2.0 (beyond the PDF)
+
+- [x] Merkle root signed in the manifest; `b1 verify` prints `merkle: ok` (CLI walk and `tests/test_merkle.py`)
+- [x] `b1 merkle-proof` prints a proof that verifies
+- [x] Detached report signature (`export --sign`) checked by `b1 verify-report` (`report signature: VALID`)
+- [x] `b1 rotate-key`: old key retired, old manifest still verifies (`MATCH`, signature VALID)
+- [x] `b1 hash --expect-sha256` with a wrong value exits 1
+- [x] RBAC: reviewer refused for `register` (exit 2); last admin protected (`tests/test_rbac.py`)
+- [x] API bearer token: 401 without token, 403 by role (`tests/test_api_auth.py`)
+- [x] `b1 audit` writes `audit_<utc>.json`, exit 0 on PASS
+- [x] `b1 backup` writes the files and `backup_manifest.json`; `restore` refuses a root that has a database; successful restore covered by `tests/test_backup.py`
+- [x] CI workflow, Dockerfile, compose file and pre-commit config written; YAML parses and `pre-commit run --all-files` passed (reported by the infrastructure step)
+- [ ] RFC 3161 token obtained from a real TSA. **Not done:** no TSA was contacted; mock only. Optional.
+- [ ] Docker image built. **Not done:** Docker is not installed here.
+- [ ] GitHub Actions run green. **Not done:** needs a push; not run.
+- [ ] Task Scheduler XML imported with `schtasks`. **Not done:** untested.
+- [ ] UI screenshots refreshed for 0.2.0. **Not done:** no browser or Playwright.
 
 ## Differences from pdf-alignment.md
 
-[pdf-alignment.md](pdf-alignment.md) counts 57 broad rows; this file splits them into finer items, so the totals differ. The two files agree on the open items (CFReDS, demo video, GitHub release). This file is stricter in three places: the literal `docs/architecture.png` is unticked, the validation evidence-retention gaps (now fixed) were found, and the five optional extensions are listed as unticked so they are not forgotten.
+[pdf-alignment.md](pdf-alignment.md) counts 57 broad rows; this file splits them into finer items, so the totals differ. The two files agree on the open items (CFReDS, demo video, GitHub release). This file is stricter in two places: the validation evidence-retention gaps (now fixed) were found, and the five optional extensions plus the 0.2.0 items that were written but not run are listed as separate lines so they are not forgotten.
