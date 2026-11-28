@@ -1,4 +1,4 @@
-"""Ed25519 key handling. Keys are generated at runtime only; backup and rotation are documented, not coded."""
+"""Ed25519 key handling. Keys are generated at runtime only; rotation retires old private keys, never deletes them."""
 from __future__ import annotations
 
 import hashlib
@@ -43,6 +43,28 @@ def generate_keypair(keys_dir) -> str:
     (keys_dir / f"{kid}.pub.pem").write_bytes(pub)
     (keys_dir / "key_id.txt").write_text(kid + "\n", encoding="utf-8")
     return kid
+
+
+def rotate_keypair(keys_dir) -> str:
+    """Move the active private key to keys/retired/, generate a new pair and return its key_id. Public keys are kept."""
+    keys_dir = Path(keys_dir)
+    old = sorted(keys_dir.glob("*.key.pem"))
+    if not old:
+        raise B1Error("no private key found; run 'b1 keygen' first")
+    retired = keys_dir / "retired"
+    retired.mkdir(exist_ok=True)
+    for f in old:
+        f.replace(retired / f.name)
+    return generate_keypair(keys_dir)
+
+
+def list_keys(keys_dir) -> dict:
+    """Return {"active": key_id or None, "retired": [key_id], "public": [key_id]} for a keys directory."""
+    keys_dir = Path(keys_dir)
+    ids = lambda pattern, d: sorted(p.name.removesuffix(pattern) for p in d.glob("*" + pattern))
+    active = ids(".key.pem", keys_dir)
+    return {"active": active[0] if active else None, "retired": ids(".key.pem", keys_dir / "retired"),
+            "public": ids(".pub.pem", keys_dir)}
 
 
 def load_private(keys_dir, key_id: str | None = None) -> tuple[Ed25519PrivateKey, str]:

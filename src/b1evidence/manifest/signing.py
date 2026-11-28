@@ -9,7 +9,8 @@ from cryptography.exceptions import InvalidSignature
 
 from .. import __version__
 from ..config import B1Error
-from ..custody.ledger import chain_state, utc_now
+from ..custody.ledger import chain_state, list_events, utc_now
+from ..custody.merkle import merkle_root
 from ..ingest.models import EVIDENCE_FIELDS
 from .canonical import canonical_bytes
 from .keys import key_id_of
@@ -23,6 +24,7 @@ def build_manifest(conn, case_id: str, key_id: str) -> dict:
     if not rows:
         raise B1Error(f"no evidence registered for case {case_id!r}")
     count, head = chain_state(conn)
+    leaves = [e["event_hash"] for e in list_events(conn)[:count]]
     return {
         "case_id": case_id,
         "generated_utc": utc_now(),
@@ -31,6 +33,8 @@ def build_manifest(conn, case_id: str, key_id: str) -> dict:
         "evidence": [dict(r) for r in rows],
         "chain_head": head,
         "event_count": count,
+        "merkle_root": merkle_root(leaves),
+        "merkle_leaf_count": len(leaves),
     }
 
 

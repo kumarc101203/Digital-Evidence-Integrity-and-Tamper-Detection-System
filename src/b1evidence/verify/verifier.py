@@ -5,7 +5,8 @@ from pathlib import Path
 
 from ..config import B1Error, Paths
 from ..custody.db import connect
-from ..custody.ledger import append_event, validate_chain
+from ..custody.ledger import append_event, list_events, validate_chain
+from ..custody.merkle import merkle_root
 from ..ingest.hashing import stream_hash
 from ..manifest.keys import load_public
 from ..manifest.signing import read_envelope, verify_envelope
@@ -62,6 +63,13 @@ def verify_case(root, case_id: str, actor: str, reason: str = "scheduled verific
     try:
         chain_ok, bad_id, chain_reason = validate_chain(
             conn, (manifest.get("event_count", 0), manifest.get("chain_head")) if manifest else None)
+        if "merkle_root" in manifest:
+            n = manifest.get("merkle_leaf_count", manifest.get("event_count", 0))
+            got = merkle_root([e["event_hash"] for e in list_events(conn)[:n]])
+            merkle_ok = got == manifest["merkle_root"] and n == manifest.get("event_count")
+            merkle = {"ok": merkle_ok, "reason": "ok" if merkle_ok else "Merkle root differs from signed manifest"}
+        else:
+            merkle = {"ok": True, "reason": "manifest has no merkle_root (older manifest)"}
         if record:
             for r in results:
                 append_event(conn, r["evidence_id"], actor, "VERIFY",
@@ -72,7 +80,8 @@ def verify_case(root, case_id: str, actor: str, reason: str = "scheduled verific
         "case_id": case_id,
         "signature": {"status": "VALID" if ok else "INVALID", "key_id": key_id, "reason": sig_reason},
         "chain": {"ok": chain_ok, "first_bad_event_id": bad_id, "reason": chain_reason},
+        "merkle": merkle,
         "results": results,
         "all_match": bool(results) and all(r["status"] == MATCH for r in results),
-        "ok": ok and chain_ok and bool(results) and all(r["status"] == MATCH for r in results),
+        "ok": ok and chain_ok and merkle["ok"] and bool(results) and all(r["status"] == MATCH for r in results),
     }

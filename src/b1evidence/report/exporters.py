@@ -1,8 +1,11 @@
 """CSV / JSON exports built from the DB, the signed manifest and a fresh verification result."""
 from __future__ import annotations
 
+import base64
 import csv
+import hashlib
 import json
+from pathlib import Path
 
 from .. import __version__
 from ..config import Paths
@@ -58,8 +61,40 @@ def export_csv(report: dict, path) -> None:
             w.writerow(row)
 
 
-def export_all(root, case_id: str, verification: dict, fmt: str, actor: str) -> list:
-    """Write the requested formats, log an EXPORT event and return the paths."""
+def sign_file(path, private_key, key_id: str) -> Path:
+    """Write a detached <path>.sig (JSON) holding the file SHA-256 and an Ed25519 signature over the file bytes."""
+    data = Path(path).read_bytes()
+    sig = Path(str(path) + ".sig")
+    sig.write_text(json.dumps({
+        "file": Path(path).name, "sha256": hashlib.sha256(data).hexdigest(), "key_id": key_id,
+        "algorithm": "Ed25519", "signature_b64": base64.b64encode(private_key.sign(data)).decode("ascii"),
+    }, indent=2) + "\n", encoding="utf-8")
+    return sig
+
+
+def verify_file_signature(path, public_key) -> tuple[bool, str]:
+    """Return (valid, reason) for <path> against its detached <path>.sig. Never raises on malformed input."""
+    from cryptography.exceptions import InvalidSignature
+    from ..manifest.keys import key_id_of
+    try:
+        data = Path(path).read_bytes()
+        meta = json.loads(Path(str(path) + ".sig").read_text(encoding="utf-8"))
+        if meta.get("algorithm") != "Ed25519":
+            return False, "unsupported algorithm"
+        if meta.get("key_id") != key_id_of(public_key):
+            return False, "key_id does not match the supplied public key"
+        if meta.get("sha256") != hashlib.sha256(data).hexdigest():
+            return False, "file content differs from the signed sha256"
+        public_key.verify(base64.b64decode(meta["signature_b64"], validate=True), data)
+        return True, "ok"
+    except InvalidSignature:
+        return False, "signature does not match file content"
+    except (OSError, KeyError, TypeError, ValueError, AttributeError) as exc:
+        return False, f"cannot verify: {exc}"
+
+
+def export_all(root, case_id: str, verification: dict, fmt: str, actor: str, sign: bool = False) -> list:
+    """Write the requested formats, log an EXPORT event and return the paths (plus .sig files when sign=True)."""
     from .pdf import export_pdf
     paths = Paths(root)
     paths.reports.mkdir(parents=True, exist_ok=True)
@@ -72,7 +107,11 @@ def export_all(root, case_id: str, verification: dict, fmt: str, actor: str) -> 
         out.append(p)
     conn = connect(paths.db)
     try:
-        append_event(conn, case_id, actor, "EXPORT", "exported " + ",".join(p.name for p in out))
+        append_event(conn, case_id, actor, "EXPORT", "exported " + ",".join(p.name for p in out) + (" signed" if sign else ""))
     finally:
         conn.close()
+    if sign:
+        from ..manifest.keys import load_private
+        priv, kid = load_private(paths.keys)
+        out += [sign_file(p, priv, kid) for p in out]
     return out
