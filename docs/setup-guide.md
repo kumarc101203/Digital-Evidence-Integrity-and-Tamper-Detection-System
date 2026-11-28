@@ -21,7 +21,7 @@ pytest
 python scripts\validate.py
 ```
 
-Expected: `33 passed, 1 skipped` from pytest (`35 passed` with the `ui` extra), and `RESULT: PASS` from the validation script, which rewrites `results/metrics.json`, `results/metrics.md` and `results/tamper_results.csv`. Throughput numbers vary with the machine.
+Expected: `33 passed, 1 skipped` from pytest (`35 passed` with the `ui` extra), and `RESULT: PASS` from the validation script, which rewrites `results/metrics.json`, `results/metrics.md`, `results/tamper_results.csv`, `results/split_manifest.csv` and `results/custody_events.csv`. Throughput numbers vary with the machine.
 
 Regenerate the sample artifacts with `python scripts\make_sample.py` (uses a throwaway key that is discarded; the committed public key then no longer matches the new files, so only run it if you intend to replace all of `samples/`).
 

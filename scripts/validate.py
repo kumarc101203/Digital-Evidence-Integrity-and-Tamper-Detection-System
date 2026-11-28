@@ -1,6 +1,6 @@
 """Full validation: throughput, verification time, detection rate, false mismatches, signature and chain checks.
 
-Writes results/metrics.json, results/metrics.md, results/tamper_results.csv. Exit 0 only if detection is 100%
+Writes results/metrics.json, results/metrics.md, results/tamper_results.csv, results/split_manifest.csv, results/custody_events.csv. Exit 0 only if detection is 100%
 and there are 0 false mismatches.
 """
 from __future__ import annotations
@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from generate_corpus import generate  # noqa: E402
 
 from b1evidence import __version__  # noqa: E402
-from b1evidence.config import Paths  # noqa: E402
+from b1evidence.config import CHUNK_SIZE, Paths  # noqa: E402
 from b1evidence.custody.db import connect  # noqa: E402
 from b1evidence.custody.ledger import validate_chain  # noqa: E402
 from b1evidence.ingest.hashing import stream_hash  # noqa: E402
@@ -34,7 +34,7 @@ RUNS = [("baseline_and_tamper", 1, 30), ("held_out_second_corpus", 2, 30)]
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def run_one(label: str, seed: int, count: int, tmp: Path, rows: list) -> dict:
+def run_one(label: str, seed: int, count: int, tmp: Path, rows: list, split: list, events: list) -> dict:
     corpus = tmp / f"corpus{seed}"
     meta = generate(corpus, seed, count)
     root = tmp / f"root{seed}"
@@ -58,6 +58,11 @@ def run_one(label: str, seed: int, count: int, tmp: Path, rows: list) -> dict:
     r2 = verify_case(root, "VAL", "validator", "false-mismatch run 2", pub)
     checks = len(r1["results"]) + len(r2["results"])
     false_mm = sum(x["status"] != "MATCH" for x in r1["results"] + r2["results"])
+    # split manifest: per-file input hash, which run/role it belongs to, and its unchanged-file check outcome
+    role = "baseline (tamper scenarios applied)" if seed == 1 else "held-out (not used for tuning)"
+    for i, m in enumerate(meta):
+        split.append([label, seed, role, f"E{i:02d}", m["name"], m["size"], stream_hash(corpus / m["name"])[1],
+                      r1["results"][i]["status"], r2["results"][i]["status"]])
 
     # tamper: every scenario on every file, on a disposable copy
     work = sc.make_disposable(root, tmp / f"work{seed}")
@@ -71,7 +76,7 @@ def run_one(label: str, seed: int, count: int, tmp: Path, rows: list) -> dict:
             ok = x["status"] != "MATCH" and x["detail"] == sc.EXPECTED_DETAIL[name]
             attempted += 1
             detected += ok
-            rows.append([label, seed, x["evidence_id"], name, note, x["status"], x["detail"], "yes" if ok else "NO"])
+            rows.append([label, seed, x["evidence_id"], name, note, sc.EXPECTED_DETAIL[name], x["status"], x["detail"], "yes" if ok else "NO"])
             sc.restore(work, root, stored)
 
     # signature: valid passes, altered manifest fails
@@ -84,6 +89,7 @@ def run_one(label: str, seed: int, count: int, tmp: Path, rows: list) -> dict:
     # chain: valid passes, altered event fails (copy DB, drop trigger, edit one event)
     conn = connect(Paths(root).db)
     chain_valid = validate_chain(conn)[0]
+    events += [[label, seed, *(e[k] for k in e.keys())] for e in conn.execute("SELECT * FROM custody_event ORDER BY event_id")]
     conn.close()
     dbcopy = tmp / f"chain{seed}.db"
     shutil.copyfile(Paths(root).db, dbcopy)
@@ -111,17 +117,27 @@ def run_one(label: str, seed: int, count: int, tmp: Path, rows: list) -> dict:
 
 def main() -> int:
     rows: list = []
+    split: list = []
+    events: list = []
     with tempfile.TemporaryDirectory() as t:
-        runs = [run_one(l, s, c, Path(t), rows) for l, s, c in RUNS]
+        runs = [run_one(l, s, c, Path(t), rows, split, events) for l, s, c in RUNS]
     out = ROOT / "results"
     out.mkdir(exist_ok=True)
     (out / "metrics.json").write_text(json.dumps(
-        {"tool_version": __version__, "python": platform.python_version(), "platform": platform.platform(), "runs": runs},
+        {"tool_version": __version__, "chunk_size_bytes": CHUNK_SIZE, "scenarios": list(sc.SCENARIOS), "python": platform.python_version(), "platform": platform.platform(), "runs": runs},
         indent=2) + "\n")
     with open(out / "tamper_results.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["run", "seed", "evidence_id", "scenario", "action", "status", "detail", "detected_as_expected"])
+        w.writerow(["run", "seed", "evidence_id", "scenario", "action", "expected_detail", "status", "detail", "detected_as_expected"])
         w.writerows(rows)
+    with open(out / "split_manifest.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["run", "seed", "role", "evidence_id", "name", "size", "sha256", "unchanged_check_1", "unchanged_check_2"])
+        w.writerows(split)
+    with open(out / "custody_events.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["run", "seed", "event_id", "evidence_id", "actor", "action", "timestamp_utc", "reason", "previous_event_hash", "event_hash"])
+        w.writerows(events)
     keys = [k for k in runs[0] if k not in ("label",)]
     md = [f"# Validation metrics (b1evidence {__version__}, Python {platform.python_version()}, {platform.system()})", "",
           "| Metric | " + " | ".join(r["label"] for r in runs) + " |", "|---|" + "---|" * len(runs)]

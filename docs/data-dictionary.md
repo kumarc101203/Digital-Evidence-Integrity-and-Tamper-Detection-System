@@ -70,4 +70,6 @@ Canonical JSON: `json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_a
 ## Result files
 
 - `results/metrics.json` and `results/metrics.md`: validation metrics (see [test report](test-and-validation-report.md)).
-- `results/tamper_results.csv`: `run, seed, evidence_id, scenario, action, status, detail, detected_as_expected`.
+- `results/tamper_results.csv`: `run, seed, evidence_id, scenario, action, expected_detail, status, detail, detected_as_expected` (`expected_detail` is the scenario truth).
+- `results/split_manifest.csv`: `run, seed, role, evidence_id, name, size, sha256, unchanged_check_1, unchanged_check_2`. Input hashes, which corpus is baseline and which is held-out, and the per-file result of the two unchanged-file checks (the false-positive review).
+- `results/custody_events.csv`: `run, seed, event_id, evidence_id, actor, action, timestamp_utc, reason, previous_event_hash, event_hash`. The full custody ledger of each validation run.

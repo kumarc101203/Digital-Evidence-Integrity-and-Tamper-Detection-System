@@ -107,7 +107,7 @@ src/b1evidence/
   ui/        app.py           optional Streamlit UI
 scripts/     generate_corpus.py  validate.py  make_sample.py  ui_screenshots.py
 tests/       conftest.py  test_*.py
-results/     metrics.json  metrics.md  tamper_results.csv
+results/     metrics.json  metrics.md  tamper_results.csv  split_manifest.csv  custody_events.csv
 notebooks/README.md            no notebooks are used
 ```
 
@@ -132,6 +132,9 @@ Runtime directories under the root (git-ignored): `evidence_original_readonly/`,
 | [docs/limitations.md](docs/limitations.md) | Limits |
 | [docs/ui.md](docs/ui.md) | Streamlit UI: install, launch, pages, screenshots |
 | [docs/pdf-alignment.md](docs/pdf-alignment.md) | Requirement-by-requirement traceability to the PDF |
+| [docs/CHECKLIST.md](docs/CHECKLIST.md) | Tick-box checklist of every PDF requirement, with verdict and open items |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Remaining items and prioritised upgrade ideas |
+| [docs/USE_CASES.md](docs/USE_CASES.md) | Practical workflows and what B1 does not prove |
 | [docs/design-decisions.md](docs/design-decisions.md) | Assumptions, layout adaptation, licence |
 | [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md) | Project history and contribution rules |
 

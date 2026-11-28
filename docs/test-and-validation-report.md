@@ -28,10 +28,10 @@ python scripts\validate.py
 
 | Row | What was run | Evidence retained |
 |---|---|---|
-| Baseline | Register 30 generated files, sign, verify twice | `results/metrics.md` (unchanged checks, false mismatches) |
-| Known positive / controlled | Five tamper scenarios on every file (150 attempts) on disposable copies | `results/tamper_results.csv` |
+| Baseline | Register 30 generated files, sign, verify twice | `results/metrics.md`, `results/split_manifest.csv` (input hashes, per-file unchanged checks), `results/custody_events.csv` (ledger) |
+| Known positive / controlled | Five tamper scenarios on every file (150 attempts) on disposable copies | `results/tamper_results.csv` (scenario truth in `expected_detail`) |
 | Tamper, malformed, missing input | Altered manifest, altered custody event, deleted and renamed files, invalid IDs | `tests/test_verify.py`, `tests/test_manifest.py`, `tests/test_custody.py`, `results/metrics.json` |
-| Held-out / second capture | A second corpus (seed 2), no tuning | Second column of `results/metrics.md` |
+| Held-out / second capture | A second corpus (seed 2), no tuning | Second column of `results/metrics.md`; role per file in `results/split_manifest.csv` |
 
 ## Metrics (from `results/metrics.md`)
 

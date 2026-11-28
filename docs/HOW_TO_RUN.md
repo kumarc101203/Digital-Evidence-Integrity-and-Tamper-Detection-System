@@ -237,7 +237,7 @@ Open http://127.0.0.1:8501 in a browser. Equivalent without the `b1` wrapper: `s
 python scripts/validate.py
 ```
 
-It builds two generated corpora (seeds 1 and 2, 30 files each), applies 5 tamper scenarios to every file on disposable copies, and rewrites `results/metrics.json`, `results/metrics.md` and `results/tamper_results.csv`. It ends with `RESULT: PASS` and exit code 0 when detection is 100% and there are no false mismatches. Hash throughput and timing numbers vary by machine. If you only want to try the tool, run `git checkout results/` afterwards to restore the committed numbers.
+It builds two generated corpora (seeds 1 and 2, 30 files each), applies 5 tamper scenarios to every file on disposable copies, and rewrites `results/metrics.json`, `results/metrics.md`, `results/tamper_results.csv`, `results/split_manifest.csv` and `results/custody_events.csv`. It ends with `RESULT: PASS` and exit code 0 when detection is 100% and there are no false mismatches. Hash throughput and timing numbers vary by machine. If you only want to try the tool, run `git checkout results/` afterwards to restore the committed numbers.
 
 ## 14. Clean up
 

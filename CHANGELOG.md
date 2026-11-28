@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Docs: `docs/CHECKLIST.md` (strict PDF checklist), `docs/ROADMAP.md`, `docs/USE_CASES.md`.
+- Fix: validation now retains `results/split_manifest.csv`, `results/custody_events.csv` and an `expected_detail` column (PDF matrix evidence); exported reports include case-level custody events such as `SIGN_MANIFEST`.
 - Feature: optional Streamlit UI (`src/b1evidence/ui/app.py`, extra `.[ui]`, `b1 ui` subcommand bound to 127.0.0.1) with dashboard, register, evidence list, sign, verify, custody log, tamper demo, reports and metrics pages; smoke tests in `tests/test_ui.py`; screenshots in `docs/screenshots/`.
 - Refactor: tamper demo logic moved to `tamper.scenarios.run_demo` and shared by the CLI and UI (CLI output unchanged).
 - Docs: `docs/pdf-alignment.md` traceability matrix; `docs/ui.md`; research question and lab boundary added to `docs/threat-model.md`.

@@ -35,7 +35,7 @@ def build_report(root, case_id: str, verification: dict) -> dict:
         "case_id": case_id, "generated_utc": utc_now(), "tool_version": __version__,
         "signature": verification["signature"], "chain": verification["chain"],
         "evidence": evidence, "verification": verification["results"],
-        "custody_events": [e for e in events if e["evidence_id"] in ids],
+        "custody_events": [e for e in events if e["evidence_id"] in ids or e["evidence_id"] == case_id],  # incl. case-level events such as SIGN_MANIFEST
         "limitations": LIMITATIONS,
     }
 

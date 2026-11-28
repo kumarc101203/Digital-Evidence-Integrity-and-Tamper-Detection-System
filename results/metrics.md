@@ -5,10 +5,10 @@
 | seed | 1 | 2 |
 | files | 30 | 30 |
 | total_bytes | 59112826 | 60844482 |
-| hash_throughput_mb_s | 91.6 | 121.7 |
-| hash_time_s | 0.645 | 0.5 |
-| verification_time_s | 0.208 | 0.219 |
-| verification_mb_s | 283.9 | 277.7 |
+| hash_throughput_mb_s | 91.7 | 101.9 |
+| hash_time_s | 0.645 | 0.597 |
+| verification_time_s | 0.261 | 0.254 |
+| verification_mb_s | 226.6 | 239.5 |
 | tamper_attempts | 150 | 150 |
 | tamper_detected | 150 | 150 |
 | detection_rate_pct | 100.0 | 100.0 |
