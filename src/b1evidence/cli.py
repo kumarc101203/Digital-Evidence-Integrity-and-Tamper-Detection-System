@@ -6,7 +6,7 @@ import json
 import os
 import sys
 
-from . import __version__
+from . import __version__, rbac
 from .config import B1Error, Paths, load_config
 from .custody.db import connect
 from .custody.ledger import append_event, validate_chain
@@ -72,6 +72,25 @@ def _parser() -> argparse.ArgumentParser:
     mp = sub.add_parser("merkle-proof", help="print and check a Merkle inclusion proof for a custody event")
     mp.add_argument("--event-id", type=int, required=True)
     mp.add_argument("--case", help="use the Merkle root and size signed in this case's manifest")
+    us = sub.add_parser("user", help="manage RBAC users in <root>/users.json (first user must be admin; turns RBAC on)")
+    usub = us.add_subparsers(dest="user_cmd", required=True)
+    ua = usub.add_parser("add", help="add or replace a user")
+    ua.add_argument("--name", required=True)
+    ua.add_argument("--role", required=True, choices=rbac.ROLES)
+    ua.add_argument("--token", help="API bearer token for this user (only its SHA-256 is stored)")
+    usub.add_parser("list", help="list users and roles")
+    ur = usub.add_parser("remove", help="remove a user")
+    ur.add_argument("--name", required=True)
+    bk = sub.add_parser("backup", help="back up custody.db, manifests and public keys (no private keys, no originals)")
+    bk.add_argument("--dest", required=True, help="empty or new directory")
+    rs = sub.add_parser("restore", help="restore a backup into a root that has no custody.db")
+    rs.add_argument("--src", required=True)
+    au = sub.add_parser("audit", help="verify all (or one) cases and write reports/audit_<utc>.json; exit 1 on any failure")
+    au.add_argument("--case", help="audit only this case (default: every manifest)")
+    au.add_argument("--all", action="store_true", help="audit every manifest (the default)")
+    au.add_argument("--actor", required=True)
+    au.add_argument("--no-record", action="store_true", help="do not append VERIFY events to the custody ledger")
+    au.add_argument("--out", help="directory for the audit report (default: <root>/reports)")
     t = sub.add_parser("tamper-demo", help="apply the five tamper scenarios to a disposable copy and verify")
     t.add_argument("--case", required=True)
     t.add_argument("--actor", required=True)
@@ -180,6 +199,9 @@ def _ui(args) -> int:
 
 def _run(args) -> int:
     paths = Paths(args.root)
+    if args.cmd not in ("init", "serve", "ui"):  # RBAC: no-op unless <root>/users.json exists
+        rbac.require(args.root, getattr(args, "actor", None) or getattr(args, "examiner", None)
+                     or os.environ.get("B1_ACTOR"), args.cmd)
     if args.cmd == "init":
         paths.ensure()
         connect(paths.db).close()
@@ -257,6 +279,30 @@ def _run(args) -> int:
         return _hash(args)
     elif args.cmd == "merkle-proof":
         return _merkle_proof(args)
+    elif args.cmd == "user":
+        if args.user_cmd == "add":
+            rbac.add_user(args.root, args.name, args.role, args.token)
+            print(f"user {args.name} ({args.role}) saved; RBAC is on")
+        elif args.user_cmd == "remove":
+            rbac.remove_user(args.root, args.name)
+            print(f"user {args.name} removed")
+        else:
+            print(json.dumps(rbac.list_users(args.root), indent=2))
+    elif args.cmd == "backup":
+        from .ops.backup import backup
+        info = backup(args.root, args.dest)
+        print(f"backed up {len(info['files'])} files to {args.dest} (private keys and originals are not included)")
+    elif args.cmd == "restore":
+        from .ops.backup import restore
+        r = restore(args.root, args.src)
+        print(f"restored {r['files']} files; chain OK, {r['event_count']} events, head {r['chain_head']}")
+    elif args.cmd == "audit":
+        from .ops.audit import audit
+        ok, rep, path = audit(args.root, [args.case] if args.case else None, args.actor, not args.no_record, args.out)
+        for c in rep["cases"]:
+            print(f"{c['case_id']}: {'PASS' if c['ok'] else 'FAIL'}" + (f" ({c['error']})" if "error" in c else ""))
+        print(f"audit {'PASS' if ok else 'FAIL'}; report {path}")
+        return 0 if ok else 1
     elif args.cmd == "tamper-demo":
         return _tamper_demo(args)
     elif args.cmd == "serve":

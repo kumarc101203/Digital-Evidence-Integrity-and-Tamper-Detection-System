@@ -24,3 +24,18 @@ def test_dashboard_and_verify_render(case, monkeypatch):
     at.button[0].click().run()
     assert not at.exception
     assert any("MATCH" in m.value for m in at.markdown)
+
+
+def test_operations_page(case, monkeypatch, tmp_path):
+    root, _, _ = case
+    monkeypatch.setenv("B1_UI_ROOT", str(root))
+    at = AppTest.from_file(str(APP), default_timeout=30).run()
+    assert any("RBAC off" in c.value for c in at.sidebar.caption)
+    at.sidebar.radio[0].set_value("Operations").run()
+    assert not at.exception
+    assert any("merkle_root" in c.value for c in at.code)
+    next(b for b in at.button if b.label == "Run audit").click().run()
+    assert not at.exception and any("Audit PASS" in s.value for s in at.success)
+    next(t for t in at.text_input if t.label.startswith("Backup folder")).set_value(str(tmp_path / "ui_backup")).run()
+    next(b for b in at.button if b.label == "Back up now").click().run()
+    assert (tmp_path / "ui_backup" / "backup_manifest.json").is_file()

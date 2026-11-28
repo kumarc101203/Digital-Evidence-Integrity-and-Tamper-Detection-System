@@ -14,20 +14,22 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from b1evidence import __version__
+from b1evidence import __version__, rbac
 from b1evidence.config import B1Error, Paths, load_config
 from b1evidence.custody.db import connect
 from b1evidence.custody.ledger import list_events, validate_chain
 from b1evidence.ingest import registry
-from b1evidence.manifest.keys import generate_keypair, load_public
+from b1evidence.manifest.keys import generate_keypair, list_keys, load_public
 from b1evidence.manifest.service import create_manifest
 from b1evidence.manifest.signing import read_envelope, verify_envelope
+from b1evidence.ops.audit import audit
+from b1evidence.ops.backup import backup
 from b1evidence.report.exporters import export_all
 from b1evidence.tamper.scenarios import run_demo
 from b1evidence.verify.verifier import manifest_path, verify_case
 
 PAGES = ["Dashboard", "Register evidence", "Evidence list", "Sign manifest", "Verify", "Custody log",
-         "Tamper demo", "Reports", "Validation metrics"]
+         "Tamper demo", "Reports", "Validation metrics", "Operations"]
 COLOURS = {"MATCH": "green", "MISMATCH": "red", "NOT FOUND": "orange", "VALID": "green", "INVALID": "red"}
 
 
@@ -255,9 +257,43 @@ def page_metrics(root, actor):
     st.bar_chart(df[["tamper_attempts", "tamper_detected"]])
 
 
+def page_operations(root, actor):
+    """Audit, backup, key list and the signed Merkle root of a case. Actions follow RBAC when users.json exists."""
+    st.subheader("Keys")
+    st.json(list_keys(Paths(root).keys))
+    st.subheader("Merkle root of the signed manifest")
+    case_id = case_picker(root, "ops_case")
+    if case_id:
+        try:
+            m = read_envelope(manifest_path(root, case_id))["manifest"]
+            st.code(f"merkle_root:       {m.get('merkle_root', '(older manifest, none)')}\n"
+                    f"merkle_leaf_count: {m.get('merkle_leaf_count', '-')}")
+        except (B1Error, OSError, KeyError) as exc:
+            st.info(f"No readable manifest: {exc}")
+    st.subheader("Audit")
+    only = st.checkbox("Only the selected case") if case_id else False
+    if st.button("Run audit"):
+        try:
+            rbac.require(root, actor, "audit")
+            ok, rep, path = audit(root, [case_id] if only else None, actor, True)
+            (st.success if ok else st.error)(f"Audit {'PASS' if ok else 'FAIL'}, report written to {path}")
+            st.dataframe(pd.DataFrame([{"case": c["case_id"], "ok": c["ok"], "error": c.get("error", "")} for c in rep["cases"]]))
+        except (B1Error, OSError) as exc:
+            st.error(str(exc))
+    st.subheader("Backup")
+    st.caption("Copies the database, manifests and public keys. Private keys and originals are not included.")
+    dest = st.text_input("Backup folder (must be new or empty)")
+    if st.button("Back up now") and dest:
+        try:
+            rbac.require(root, actor, "backup")
+            st.success(f"Backed up {len(backup(root, dest)['files'])} files to {dest}")
+        except (B1Error, OSError) as exc:
+            st.error(str(exc))
+
+
 PAGE_FUNCS = {"Dashboard": page_dashboard, "Register evidence": page_register, "Evidence list": page_list,
               "Sign manifest": page_sign, "Verify": page_verify, "Custody log": page_custody,
-              "Tamper demo": page_tamper, "Reports": page_reports, "Validation metrics": page_metrics}
+              "Tamper demo": page_tamper, "Reports": page_reports, "Validation metrics": page_metrics, "Operations": page_operations}
 
 
 def main() -> None:
@@ -272,6 +308,11 @@ def main() -> None:
     if not actor.strip():
         st.warning("Enter an actor name in the sidebar.")
         return
+    try:
+        role = rbac.role_of(root, actor.strip()) if rbac.enabled(root) else "RBAC off (unrestricted)"
+    except B1Error as exc:
+        role = f"error: {exc}"
+    st.sidebar.caption(f"Role: {role or 'unknown actor (Operations actions denied)'}")
     st.header(page)
     try:
         PAGE_FUNCS[page](root, actor.strip())

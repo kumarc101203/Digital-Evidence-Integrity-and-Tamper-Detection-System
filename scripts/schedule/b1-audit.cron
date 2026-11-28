@@ -1,0 +1,5 @@
+# B1 daily audit for Linux/macOS cron. Install with: crontab -e  (paste the line below, adjust paths).
+# Runs at 02:00; the report lands in <root>/reports/audit_<utc>.json. Exit code 1 means a case failed,
+# so the echo below makes cron mail you (set MAILTO). No secrets belong here.
+MAILTO=you@example.com
+0 2 * * * /opt/b1/.venv/bin/b1 --root /var/lib/b1 audit --all --actor scheduled-audit >/dev/null || echo "B1 audit FAILED (see reports/)"
