@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+.venv-*
+.agents
+keys
+workspace
+corpus
+dist
+B1.pdf
+*.pem
+*.db
+__pycache__
+.pytest_cache

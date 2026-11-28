@@ -21,7 +21,7 @@ Size classes used (cycled): 7 B, 1 KiB, 4 KiB, 64 KiB, 300 KB, 1 MiB, 1 MiB + 1 
 
 ## 2. NIST CFReDS data set
 
-**PLACEHOLDER. No NIST CFReDS data was downloaded or used in this version.** The PDF asks for one documented CFReDS image or file set; choosing one and reviewing its licence requires the user. To complete this section, pick the smallest suitable set from https://cfreds.nist.gov/ and fill in:
+**PLACEHOLDER. No NIST CFReDS data was downloaded or used in this version.** Attempt on 2026-11-28 (machine clock): the portal root answered HTTP 200 but is a JavaScript page with no readable per-data-set terms, and www.cfreds.nist.gov pages returned HTTP 525. The portal JSON list (271 entries) was readable. The smallest plausible candidate, "Rhino Hunt" (cfreds-archive.nist.gov/dfrws/DFRWS2005-RODEO.zip, 3,614,418 bytes, originally a DFRWS 2005 challenge), has no licence statement in its record. NIST says works of its employees are generally not copyrighted in the US, but that does not settle third-party authorship, so nothing was downloaded. The PDF asks for one documented CFReDS image or file set; choosing one and reviewing its licence requires the user. To complete this section, pick the smallest suitable set from https://cfreds.nist.gov/ and fill in:
 
 | Field | Value |
 |---|---|

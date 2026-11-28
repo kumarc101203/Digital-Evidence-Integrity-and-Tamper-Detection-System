@@ -94,8 +94,9 @@ def _parser() -> argparse.ArgumentParser:
     t = sub.add_parser("tamper-demo", help="apply the five tamper scenarios to a disposable copy and verify")
     t.add_argument("--case", required=True)
     t.add_argument("--actor", required=True)
-    s = sub.add_parser("serve", help="run the local Flask API on 127.0.0.1")
+    s = sub.add_parser("serve", help="run the Flask API (default 127.0.0.1; other hosts need B1_API_TOKEN)")
     s.add_argument("--port", type=int, default=5000)
+    s.add_argument("--host", default="127.0.0.1")
     u = sub.add_parser("ui", help="launch the optional Streamlit UI on 127.0.0.1 (needs pip install -e .[ui])")
     u.add_argument("--port", type=int, default=8501)
     return p
@@ -306,8 +307,10 @@ def _run(args) -> int:
     elif args.cmd == "tamper-demo":
         return _tamper_demo(args)
     elif args.cmd == "serve":
+        if args.host not in ("127.0.0.1", "localhost", "::1") and not os.environ.get("B1_API_TOKEN"):
+            raise B1Error("refusing to bind a non-loopback host without B1_API_TOKEN")
         from .api.app import run
-        run(args.root, args.port)
+        run(args.root, args.port, args.host)
     elif args.cmd == "ui":
         return _ui(args)
     return 0

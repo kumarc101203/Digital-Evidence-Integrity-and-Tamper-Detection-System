@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "B1: Digital Evidence Integrity and Tamper Detection System"
+type: software
+version: 0.2.0
+license: MIT
+repository-code: "https://github.com/kumarc101203/Digital-Evidence-Integrity-and-Tamper-Detection-System"
+authors:
+  - alias: kumarc101203
+    email: kumarchandrashekarnaik@gmail.com

@@ -136,6 +136,6 @@ def create_app(root) -> Flask:
     return app
 
 
-def run(root, port: int = 5000) -> None:  # pragma: no cover
-    """Serve the API on 127.0.0.1 without debug mode."""
-    create_app(root).run(host="127.0.0.1", port=port, debug=False)
+def run(root, port: int = 5000, host: str = "127.0.0.1") -> None:  # pragma: no cover
+    """Serve the API without debug mode (host defaults to loopback)."""
+    create_app(root).run(host=host, port=port, debug=False)

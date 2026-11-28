@@ -1,0 +1,13 @@
+# The API refuses to bind 0.0.0.0 unless B1_API_TOKEN is set, so export it first:
+#   $env:B1_API_TOKEN = "<long random value>"; docker compose up
+services:
+  b1-api:
+    build: .
+    ports:
+      - "127.0.0.1:5000:5000"
+    environment:
+      B1_API_TOKEN: ${B1_API_TOKEN:?set B1_API_TOKEN in the host environment}
+    volumes:
+      - b1-data:/data
+volumes:
+  b1-data:
