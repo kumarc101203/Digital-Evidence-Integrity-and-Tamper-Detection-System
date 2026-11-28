@@ -17,3 +17,4 @@ keys/
 !samples/demo_public_key.pem
 # source handbook excerpt (copyright, not redistributed)
 B1.pdf
+.venv*/
